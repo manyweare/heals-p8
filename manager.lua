@@ -27,48 +27,24 @@ end
 function update_spawner()
 	-- debug --
 	if btnp(🅾️) then
-		if rndf(0, 1) > .4 then
-			spawn_es("t")
+		local r = rndf(0, 1)
+		if r > .3 then
+			spawn_es("tu")
 		else
-			spawn_es("m")
+			spawn_es("t")
 		end
 	end
 	if btnp(❎) then
 		local r = rndf(0, 1)
-		if r > .5 then
+		if r > .3 then
 			spawn_ens("s")
-		elseif r < .5 and r > .1 then
+		elseif r < .3 and r > .1 then
 			spawn_ens("t")
 		else
 			spawn_ens("m")
 		end
 		en_wave_c += 1
 	end
-	-- spawning test --
-	-- if playtime % 30 == 0 and live_es_c < 5 + round(plvl / 3) and #spawning_es == 0 then
-	-- 	if rnd() > .5 then
-	-- 		spawn_es("t")
-	-- 	else
-	-- 		spawn_es("m")
-	-- 	end
-	-- end
-	-- if playtime % 120 == 0 and live_ens_c <= live_es_c and #spawning_ens == 0 then
-	-- 	local r = rnd()
-	-- 	if r >= .5 then
-	-- 		spawn_ens("s")
-	-- 	elseif r < .5 and r > .1 then
-	-- 		spawn_ens("t")
-	-- 	else
-	-- 		spawn_ens("m")
-	-- 	end
-	-- 	en_wave_c += 1
-	-- end
-	-- if playtime % 1800 == 0 then
-	-- 	local r = round(plvl / 2)
-	-- 	spawn_ens("m", 1 * r)
-	-- 	spawn_ens("t", 2 * r)
-	-- 	spawn_ens("s", 3 * r)
-	-- end
 	--start spawning bosses and entities after 2m
 	--     --miniboss every 3m
 	--         --spawn miniboss
@@ -104,14 +80,17 @@ function spawn_es(class, num)
 				x = pos.x,
 				y = pos.y,
 				flip = rnd() < .5,
-				main_clrs = split("7, 7, 3, 15")
+				main_clrs = split("7, 7, 7, 15")
 			}
-			if class == "m" then
-				e = e_melee:new(_e)
-				e.tentacles = create_tentacles(6, e.x, e.y, 2, 1, 8, e.main_clrs)
-			elseif class == "t" then
+			if class == "t" then
+				e = e_tank:new(_e)
+				e.tentacles = create_tentacles(4, e.x, e.y, 2.5, 1, 7, e.main_clrs)
+				-- elseif class == "m" then
+				-- 	e = e_melee:new(_e)
+				-- 	e.tentacles = create_tentacles(6, e.x, e.y, 2, 1, 6, e.main_clrs)
+			elseif class == "tu" then
 				e = e_turret:new(_e)
-				e.tentacles = create_tentacles(4, e.x, e.y, 1.75, 1, 5, e.main_clrs)
+				e.tentacles = create_tentacles(6, e.x, e.y, 1.75, 1, 6, e.main_clrs)
 			end
 			e:level_up()
 			local n = ceil(e.hpmax * .2)
@@ -149,7 +128,7 @@ function heal_upgrade(h, stat)
 	stat = stat or h.pwr
 	h.lvl += 1
 	h.pwr = level_up_stat(10, h.lvl, stat)
-	if (h.type == "orb") max_h_orbs += 1
+	if (h.type == "orb") max_h_orbs = min(max_h_orbs + 1, 8)
 	if (h.type == "aoe") h.range = min(h.range + 2, 64)
 end
 
@@ -161,12 +140,12 @@ function lvlup()
 	hrange = level_up_stat(5, plvl, hrange)
 	xpmax = round(level_up_stat(10, plvl, xpmax))
 	p.hpmax = round(level_up_stat(10, plvl, p.hpmax))
-	p.regen = round(level_up_stat(10, plvl, p.regen))
+	-- p.regen = round(level_up_stat(10, plvl, p.regen))
 	if (plvl % 5 == 0) then
-		add(p.tentacles, create_tentacle(59, 59, 2.2, 1, 7, split("7, 7, 7, 9")))
+		-- add(p.tentacles, create_tentacle(59, 59, 2.2, 1, 7, split("7, 7, 7, 9")))
 		--lengthen tentacles
 		for i, t in inext, p.tentacles do
-			t.r1 += .2
+			-- t.r1 += .2
 			t.length += 1
 			t.max_length += 1
 		end

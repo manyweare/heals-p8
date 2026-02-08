@@ -17,7 +17,7 @@ function init_player()
 		"63,63,0,0,6,1,5,30,0,.5,15,16,{16|17},0,5,false,false"
 	)
 	--create_tentacles(n, sx, sy, r1, r2, l, c)
-	p.tentacles = create_tentacles(8, 63, 63, 2.2, 1, 7, split("7, 7, 7, 9"))
+	p.tentacles = create_tentacles(6, 59, 59, 2.25, 1, 8, split("7, 7, 7, 7"))
 end
 
 function update_player()
@@ -45,18 +45,31 @@ function p:update()
 		end
 	end
 	--regen
-	if (playtime % regenspd == 0) hp = min(hp + regen, hpmax)
+	if (playtime % regenspd == 0) hp = min(hpmax, hp + hpmax * .02)
 	update_tentacles(self)
 end
 
 function p:draw()
-	local _ENV = self
+	local _ENV, s, xo, yo = self, 1, 0, 0
 	draw_tentacles(tentacles, split("7, 7, 7, 9"))
-	if not (inv_c / 2 % 2 < 1) then
-		spr(1, 59, 59, 1, 1, flipx, flipy)
-	else
-		spr(sprite, 59, 59, 1, 1, flipx, flipy)
+	-- orb_fx(63, 63)
+	if dx > 0 then
+		xo = -1
+	elseif dx < 0 then
+		xo = 1
 	end
+	if dy > 0 then
+		yo = -1
+	elseif dy < 0 then
+		yo = 1
+	end
+	--shadow
+	-- line(62, 68, 64, 68, 1)
+	--orb
+	circfill(63, 63, 1, 7)
+	--blinking
+	if (inv_c / 2 % 2 < 1) s = sprite
+	spr(sprite, 59 + xo, 59 + yo, 1, 1)
 end
 
 -- from Beckon the Hellspawn
@@ -85,13 +98,13 @@ function get_direction()
 	p.dy = input_data[3] - input_data[4]
 end
 
+--get input and determine direction
 function set_direction()
-	--get input and determine direction
 	psx, psy = p.dx, p.dy
 	--set speed of each
 	if abs(x) == abs(y) then
-		psx *= pspd * 0.7
-		psy *= pspd * 0.7
+		psx *= pspd * .7
+		psy *= pspd * .7
 	else
 		psx *= pspd
 		psy *= pspd
@@ -101,7 +114,7 @@ end
 function p:anim()
 	local _ENV = self
 	frame += 1
-	flipx, flipy = dx > 0, dy > 0
+	-- flipx, flipy = dx > 0, dy > 0
 	if frame == animspd then
 		frame = 0
 		--blink randomly

@@ -35,7 +35,7 @@ en_turret = enemy:new({
 quickset(
 	en_turret,
 	"type,hp,hpmax,dmg,base_dmg,spd,xp,sprite,attspd,animspd,search_range",
-	"turret,5,5,1.25,1.25,-0.15,3,96,30,30,86"
+	"turret,5,5,1.25,1.25,-0.15,3,96,30,30,64"
 )
 
 function init_enemies()

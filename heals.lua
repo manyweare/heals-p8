@@ -43,11 +43,11 @@ quickset(proj, "type,name,pwr,freq,spd,spr,lt,range,burst_range", "projectile,bo
 
 -- ORBS --
 orb = heal:new({
-	range = min(hrange, 128) / 10,
+	range = min(hrange, 128) * .1,
 	new_heal = function() new_orb_heal() end,
 	draw = function(self) self:d_orb_heal() end
 })
-quickset(orb, "type,name,pwr,freq,spd,lt,burst_range,orb_index,size", "orb,orbs,2,30,.5,600,16,1,1")
+quickset(orb, "type,name,pwr,freq,spd,lt,burst_range,orb_index,size", "orb,orbs,2,30,.35,300,18,1,1")
 
 function init_heals()
 	-- player abilities
@@ -58,7 +58,7 @@ function init_heals()
 	--eye orb glow lt
 	cast_lt = 12
 	--orb heals
-	h_orbs, max_h_orbs = 0, 5
+	h_orbs, max_h_orbs, orb_indexes = 0, 3, split("1,2,3,4,5,6,7,8")
 end
 
 function update_heals()
@@ -74,6 +74,10 @@ function update_heals()
 	for i, h in inext, heals do
 		h:animate()
 	end
+	-- printh("---------------", "log.p8l", true)
+	-- for i = 1, #orb_indexes do
+	-- 	printh(orb_indexes[i], "log.p8l", true)
+	-- end
 end
 
 function draw_heals()
@@ -91,8 +95,8 @@ end
 function new_beam_heal()
 	-- must find target entity
 	local in_range = nearby(p, entities, beam.range)
-	-- local _tgt = most_hurt(_nearby)
-	local _tgt = closest_hurt(p, in_range)
+	local _tgt = most_hurt(in_range)
+	-- local _tgt = closest_hurt(p, in_range)
 	if not is_empty(_tgt) then
 		local h = beam:new({
 			tgt = _tgt,
@@ -134,7 +138,7 @@ function new_chain_heal()
 			_src = _tgt
 			--range and power reduced with each jump
 			range *= .9
-			pwr *= .5
+			pwr *= .75
 		end
 	end
 	--fire off heals added to chain
@@ -197,10 +201,11 @@ function new_orb_heal()
 		x = px,
 		y = py,
 		pwr = orb.pwr,
-		spd = orb.spd,
-		orb_index = rndi(1, max_h_orbs),
+		spd = (rnd() > .5) and orb.spd or -orb.spd,
+		orb_index = rnd(orb_indexes),
 		tmr = orb.freq
 	})
+	del(orb_indexes, h.orb_index)
 	add(heals, h)
 	cast_glow()
 end
@@ -215,7 +220,7 @@ end
 function heal:burst_heal(t)
 	local _ENV = self
 	t = t or all_hurt(entities)
-	explode(x, y, burst_range, clrs, 1)
+	explode(x, y, burst_range, clrs, 8)
 	sfx(sfxt.explode)
 	for i, e in inext, t do
 		if is_in_range(self, e, burst_range) then
@@ -223,7 +228,7 @@ function heal:burst_heal(t)
 			self:fire_heal()
 		end
 	end
-	del(heals, self)
+	del(_G.heals, self)
 end
 
 function heal:animate()
@@ -236,25 +241,30 @@ function heal:animate()
 		spd *= 1.1
 		tx += psx
 		ty += psy
-		if (col(self, 4, vector(tx, ty), 2)) self:burst_heal()
+		if col(self, 4, vector(tx, ty), 2) then
+			self:burst_heal()
+		end
 	elseif type == "orb" then
 		local d = orb_index / max_h_orbs
-		x = px + (range + (orb_index * 2)) * cos(d * t() * spd)
-		y = py + (range + (orb_index * 2)) * sin(d * t() * spd)
-		range = min(hrange, range + .05)
-		size = min(2, size + .001)
-		local t = all_hurt(nearby(self, _G.entities, 12))
+		x = px + (range + (orb_index * 1.5)) * cos(d * t() * spd)
+		y = py + (range + (orb_index * 1.5)) * sin(d * t() * spd)
+		range = min(hrange * .75, range + .03)
+		local t = all_hurt(nearby(self, _G.entities, range))
 		for i, e in inext, t do
 			if col(self, 4, e, e.r) then
 				self:burst_heal(t)
+				add(_G.orb_indexes, orb_index)
 				_G.h_orbs -= 1
 			end
 		end
 	end
 	lt -= 1
 	if lt < 0 then
+		if type == "orb" then
+			_G.h_orbs -= 1
+			add(_G.orb_indexes, orb_index)
+		end
 		del(_G.heals, self)
-		if (type == "orb") _G.h_orbs -= 1
 	end
 end
 
@@ -289,7 +299,6 @@ end
 
 function heal:d_chain_heal()
 	local _ENV = self
-	-- self:d_beam_heal()
 	local start, target = src, tgt
 	local seg = { x0 = src.x, y0 = src.y, x1 = 0, y1 = 0 }
 	local clr, segs = 15, 4
@@ -297,9 +306,8 @@ function heal:d_chain_heal()
 		seg.x1 = start.x + ((target.x - start.x) * (i / segs)) + rndf(-1, 1)
 		seg.y1 = start.y + ((target.y - start.y) * (i / segs)) + rndf(-1, 1)
 		seg.x0, seg.y0 = start.x, start.y
-		-- add(points, seg)
 		if (lt > 10) then
-			clr = clrs[2]
+			clr = clrs[1]
 		elseif (lt > 3) then
 			clr = clrs[3]
 		else
@@ -313,13 +321,16 @@ end
 function heal:d_proj_heal()
 	local _ENV = self
 	sync_pos(self)
-	circfill(x, y, 2, clrs[1])
-	proj_fx(x, y)
+	circfill(x, y, 2, clrs[2])
+	circfill(x, y, 1, clrs[1])
+	orb_fx(x, y)
 end
 
 function heal:d_orb_heal(h)
 	local _ENV = self
 	sync_pos(self)
-	circfill(x, y, size, clrs[1])
+	circfill(x, y, size, clrs[3])
+	pset(x, y, clrs[1])
 	orb_fx(x, y)
+	-- print(orb_index, x, y, 7)
 end

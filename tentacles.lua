@@ -68,7 +68,7 @@ function draw_tentacles(tentacles, main_clrs, state)
 end
 
 function update_tentacles(o)
-    local timer, d_center, d_move
+    local timer, d_center, d_move, rx, ry
     for i, t in inext, o.tentacles do
         t.tx += psx
         t.ty += psy
@@ -77,9 +77,14 @@ function update_tentacles(o)
             d_move = approx_dist(vector(t.ex, t.ey), vector(t.tx, t.ty))
             if d_center >= t.max_length and d_move < 0.01 then
                 --moves the target pos to direction obj is headed (dx,dy)
-                local r = rand_in_circle(o.x, o.y, t.length)
-                t.tx = r.x - o.dx * 2 * (t.length * .25)
-                t.ty = r.y - o.dy * 2 * (t.length * .25)
+                -- local rx = px + p.vel.x * length * .75
+                -- local ry = py + p.vel.y * length * .75
+                -- local r = rand_in_circle(rx, ry, length / 2 + rnd(length / 2))
+                -- tx, ty = r.x, r.y
+                rx = o.x - o.dx * t.length * .5
+                ry = o.y - o.dy * t.length * .5
+                local r = rand_in_circle(rx, ry, t.length * .5 + rnd(t.length * .5))
+                t.tx, t.ty = r.x, r.y
                 t.start_time = time()
             end
         end

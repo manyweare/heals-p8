@@ -126,8 +126,8 @@ end
 function unit:reset_pos(new_r)
 	local _ENV = self
 	if (state == "dead" or state == "decaying") return
-	new_r = new_r or 64
-	if x > 172 or x < -44 or y > 172 or y < -44 then
+	new_r = new_r or 63
+	if x > 176 or x < -48 or y > 176 or y < -48 then
 		local pos = rand_in_circle(px, py, new_r)
 		x, y = pos.x, pos.y
 	end
@@ -192,58 +192,58 @@ end
 ------------ agent class ------------
 
 --adapted from Daniel Shiffman's Nature of Code
-agent = class:new({
-	pos = vector(),
-	vel = vector(),
-	accel = vector(),
-	maxspd = 1,
-	maxfrc = .1,
-	tgt = vector()
-})
+-- agent = class:new({
+-- 	pos = vector(),
+-- 	vel = vector(),
+-- 	accel = vector(),
+-- 	maxspd = 1,
+-- 	maxfrc = .1,
+-- 	tgt = vector()
+-- })
 
-function agent:update_pos()
-	local _ENV = self
-	if behavior == "seek" then
-		self:seek(tgt)
-	elseif behavior == "arrive" then
-		self:arrive(tgt, 12)
-	end
-	self:move()
-end
+-- function agent:update_pos()
+-- 	local _ENV = self
+-- 	if behavior == "seek" then
+-- 		self:seek(tgt)
+-- 	elseif behavior == "arrive" then
+-- 		self:arrive(tgt, 12)
+-- 	end
+-- 	self:move()
+-- end
 
-function agent:apply_force(f)
-	local _ENV = self
-	accel = v_add(accel, f)
-end
+-- function agent:apply_force(f)
+-- 	local _ENV = self
+-- 	accel = v_add(accel, f)
+-- end
 
-function agent:move()
-	local _ENV = self
-	accel = v_limit(accel, maxfrc)
-	vel = v_add(vel, accel)
-	vel = v_limit(vel, maxspd)
-	pos = v_add(pos, vel)
-	--update pos relative to player
-	pos = v_add(pos, vector(psx, psy))
-end
+-- function agent:move()
+-- 	local _ENV = self
+-- 	accel = v_limit(accel, maxfrc)
+-- 	vel = v_add(vel, accel)
+-- 	vel = v_limit(vel, maxspd)
+-- 	pos = v_add(pos, vel)
+-- 	--update pos relative to player
+-- 	pos = v_add(pos, vector(psx, psy))
+-- end
 
-function agent:seek(tgt)
-	local _ENV = self
-	local d = v_sub(tgt, pos)
-	d = v_setmag(d, maxspd)
-	local s = v_sub(d, vel)
-	self:apply_force(s)
-	return s
-end
+-- function agent:seek(tgt)
+-- 	local _ENV = self
+-- 	local d = v_sub(tgt, pos)
+-- 	d = v_setmag(d, maxspd)
+-- 	local s = v_sub(d, vel)
+-- 	self:apply_force(s)
+-- 	return s
+-- end
 
-function agent:arrive(tgt, r)
-	local _ENV = self
-	local d, dist = v_sub(tgt, pos), v_mag(d)
-	if dist < r then
-		local mag = map_value(dist, 0, r, 0, maxspd)
-		d = v_setmag(d, mag)
-	else
-		d = v_setmag(d, maxspd)
-	end
-	local s = v_sub(d, vel)
-	self:apply_force(s)
-end
+-- function agent:arrive(tgt, r)
+-- 	local _ENV = self
+-- 	local d, dist = v_sub(tgt, pos), v_mag(d)
+-- 	if dist < r then
+-- 		local mag = map_value(dist, 0, r, 0, maxspd)
+-- 		d = v_setmag(d, mag)
+-- 	else
+-- 		d = v_setmag(d, maxspd)
+-- 	end
+-- 	local s = v_sub(d, vel)
+-- 	self:apply_force(s)
+-- end

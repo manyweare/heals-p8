@@ -11,13 +11,22 @@ quickset(
 )
 
 --entity types--
-e_melee = entity:new({
+-- e_melee = entity:new({
+-- 	ss = split("32,33,34,35,36,37,38,39")
+-- })
+-- quickset(
+-- 	e_melee,
+-- 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
+-- 	"melee,1,1,4,.5,15,64,33"
+-- )
+
+e_tank = entity:new({
 	ss = split("32,33,34,35,36,37,38,39")
 })
 quickset(
-	e_melee,
+	e_tank,
 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"melee,.5,.5,8,.4,15,64,33"
+	"tank,1,1,12,.5,35,64,33"
 )
 
 e_turret = entity:new({
@@ -26,7 +35,7 @@ e_turret = entity:new({
 quickset(
 	e_turret,
 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"turret,1,1,2,.5,30,76,33"
+	"turret,1.5,1.5,2,.75,25,64,33"
 )
 
 function init_entities()
@@ -68,9 +77,9 @@ function entity:update_decaying()
 		end
 		self:tgl_anim(30, 33, 34)
 		if frame % 30 == 0 then
-			for i = 1, 12 do
+			for i = 1, 8 do
 				aoe_fx_fill(x, y, 10, split("15,1,1,2"))
-				aoe_fx_fill(x, y, 12, split("1,1,2,2"))
+				aoe_fx_fill(x, y, 12, split("15,1,2,2"))
 				aoe_fx_fill(x, y, 16, split("1,2,2,2"))
 			end
 		end
