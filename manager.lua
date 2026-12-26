@@ -36,15 +36,14 @@ function update_spawner()
 		end
 	end
 	if btnp(❎) then
-		spawn_ens("b")
-		-- local r = rndf(0, 1)
-		-- if r > .3 then
-		-- 	spawn_ens("s")
-		-- elseif r < .3 and r > .1 then
-		-- 	spawn_ens("t")
-		-- else
-		-- 	spawn_ens("m")
-		-- end
+		local r = rndf(0, 1)
+		if r > .3 then
+			spawn_ens("s")
+		elseif r < .3 and r > .1 then
+			spawn_ens("t")
+		else
+			spawn_ens("m")
+		end
 		en_wave_c += 1
 	end
 	--start spawning bosses and entities after 2m
@@ -67,8 +66,6 @@ function spawn_ens(class, num)
 			e = en_medium:new(pos)
 		elseif class == "t" then
 			e = en_turret:new(pos)
-		elseif class == "b" then
-			e = en_boss:new(pos)
 		end
 		e:level_up()
 		add(spawning_ens, e)
