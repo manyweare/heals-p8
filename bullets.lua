@@ -64,7 +64,7 @@ function bullet:draw()
     local _ENV = self
     local c = 8
     if (friendly) c = 10
-    line(x, y, x + dx * spd * 1.25, y + dy * spd * 1.25, c)
+    line(x, y, x + dx * spd, y + dy * spd, c)
 end
 
 function bullet:die()

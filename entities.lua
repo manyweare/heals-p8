@@ -3,9 +3,7 @@
 entities, spawning_es, dead_es = {}, {}, {}
 
 --entity class--
-entity = unit:new({
-	ss = split("32,33,34,35,36,37,38,39")
-})
+entity = unit:new({ ss = split("32,33,34,35,36,37,38,39") })
 quickset(
 	entity,
 	"name,state,xp,decay_amount,attframe,hitframe,tgl,attack_sfx,die_sfx,healed_sfx",
@@ -13,7 +11,9 @@ quickset(
 )
 
 --entity types--
--- e_melee = entity:new()
+-- e_melee = entity:new({
+-- 	ss = split("32,33,34,35,36,37,38,39")
+-- })
 -- quickset(
 -- 	e_melee,
 -- 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
@@ -31,7 +31,7 @@ e_turret = entity:new()
 quickset(
 	e_turret,
 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"turret,1.5,1.5,2,.75,25,48,33"
+	"turret,1.5,1.5,2,.75,25,64,33"
 )
 
 e_boss = entity:new()
@@ -103,6 +103,7 @@ function entity:update_decaying()
 end
 
 function entity:update_alive()
+	if (type == "boss") return
 	local _ENV = self
 	local tgt = p
 	local dist = approx_dist(self, tgt)

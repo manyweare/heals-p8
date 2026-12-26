@@ -35,16 +35,7 @@ en_turret = enemy:new({
 quickset(
 	en_turret,
 	"type,hp,hpmax,dmg,base_dmg,spd,xp,sprite,attspd,animspd,search_range",
-	"turret,5,5,1.25,1.25,-0.15,3,96,30,30,48"
-)
-
-en_boss = enemy:new({
-	ss = split("73,69,101,69,71")
-})
-quickset(
-	en_boss,
-	"type,hp,hpmax,dmg,base_dmg,spd,xp,sprite,attspd,animspd,search_range",
-	"boss,50,50,.1,.1,-0.45,15,69,5,15,48"
+	"turret,5,5,1.25,1.25,-0.15,3,96,30,30,64"
 )
 
 function init_enemies()
@@ -84,7 +75,7 @@ function enemy:update_alive()
 		if (not is_empty(c)) tgt = c
 	end
 	local tx, ty = tgt.x, tgt.y
-	if type == "turret" or type == "boss" then
+	if type == "turret" then
 		--always moves away from tgt
 		self:move_to(tx, ty)
 		if col(self, search_range, tgt, tgt.r) then
