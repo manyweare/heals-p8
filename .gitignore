@@ -6,6 +6,8 @@
 *.html
 *.bin
 
+.vscode
+
 # demos folder
 demos/
 .DS_Store
