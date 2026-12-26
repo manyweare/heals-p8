@@ -31,7 +31,7 @@ e_turret = entity:new()
 quickset(
 	e_turret,
 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"turret,1.5,1.5,2,.75,25,64,33"
+	"turret,1.5,1.5,2,.75,25,48,33"
 )
 
 function init_entities()
