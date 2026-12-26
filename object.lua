@@ -107,8 +107,11 @@ function unit:update_spawning()
 	end
 end
 
-function unit:draw()
+function unit:draw(w, h)
 	local _ENV = self
+	--for multi-sprite units
+	w = w or 1
+	h = h or 1
 	if state != "dead" and hitframe > 0 then
 		if hitframe <= 3 then
 			hitframe += 1
@@ -118,7 +121,9 @@ function unit:draw()
 		end
 	end
 	if (tentacles and tgl_tentacles) draw_tentacles(tentacles, main_clrs, state)
-	spr(sprite, x - 4, y - 4, 1, 1, flip)
+	local w, h = 1, 1
+	if (type == "boss") w, h = 2, 2
+	spr(sprite, x - 4, y - 4, w, h, flip)
 	-- print(state, x - 10, y + 10, 2)
 end
 
@@ -137,12 +142,13 @@ function unit:anim_move(f1, f2)
 	self:tgl_anim(30, f1, f2)
 end
 
-function unit:attack(tgt, f1, f2, is_friendly)
+function unit:attack(tgt, f1, f2, is_friendly, is_boss)
 	local _ENV = self
 	is_friendly = is_friendly or false
+	is_boss = is_boss or false
 	frame = 0
 	attframe += 1
-	self:tgl_anim(attspd, f1, f2, attframe)
+	if (not is_boss) self:tgl_anim(attspd, f1, f2, attframe)
 	if attframe == attspd then
 		attframe = 0
 		sfx(attack_sfx, 2)
@@ -163,6 +169,7 @@ function unit:shoot(tgt, is_friendly)
 		tgt = tgt,
 		friendly = is_friendly
 	})
+	if (type == "boss") b.x, b.y = b.x + 4, b.y + 4
 	add(bullets, b)
 end
 

@@ -3,7 +3,9 @@
 entities, spawning_es, dead_es = {}, {}, {}
 
 --entity class--
-entity = unit:new()
+entity = unit:new({
+	ss = split("32,33,34,35,36,37,38,39")
+})
 quickset(
 	entity,
 	"name,state,xp,decay_amount,attframe,hitframe,tgl,attack_sfx,die_sfx,healed_sfx",
@@ -11,31 +13,25 @@ quickset(
 )
 
 --entity types--
--- e_melee = entity:new({
--- 	ss = split("32,33,34,35,36,37,38,39")
--- })
+-- e_melee = entity:new()
 -- quickset(
 -- 	e_melee,
 -- 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
 -- 	"melee,1,1,4,.5,15,64,33"
 -- )
 
-e_tank = entity:new({
-	ss = split("32,33,34,35,36,37,38,39")
-})
+e_tank = entity:new()
 quickset(
 	e_tank,
 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
 	"tank,1,1,12,.5,35,64,33"
 )
 
-e_turret = entity:new({
-	ss = split("32,33,34,35,36,37,38,39")
-})
+e_turret = entity:new()
 quickset(
 	e_turret,
 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"turret,1.5,1.5,2,.75,25,64,33"
+	"turret,1.5,1.5,2,.75,25,48,33"
 )
 
 function init_entities()
