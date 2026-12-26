@@ -18,6 +18,7 @@ function init_player()
 	)
 	--create_tentacles(n, sx, sy, r1, r2, l, c)
 	p.tentacles = create_tentacles(6, 59, 59, 2.25, 1, 8, split("7, 7, 7, 7"))
+	-- p.tentacles = create_tentacles(4, 59, 59, 2.25, 1, 3, split("7, 7, 7, 7"))
 end
 
 function update_player()

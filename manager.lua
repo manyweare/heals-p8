@@ -17,11 +17,12 @@ function resume_game()
 end
 
 function cheat()
-	-- if btn(4) then
-	-- 	lvlup()
-	-- 	_update = update_upgrade
-	-- 	_draw = draw_upgrade
-	-- end
+	if btnp(4) then
+		spawn_es("b")
+		-- 	lvlup()
+		-- 	_update = update_upgrade
+		-- 	_draw = draw_upgrade
+	end
 end
 
 function update_spawner()
@@ -91,6 +92,8 @@ function spawn_es(class, num)
 			elseif class == "tu" then
 				e = e_turret:new(_e)
 				e.tentacles = create_tentacles(6, e.x, e.y, 1.75, 1, 6, e.main_clrs)
+			elseif class == "b" then
+				e = e_boss:new(_e)
 			end
 			e:level_up()
 			local n = ceil(e.hpmax * .2)

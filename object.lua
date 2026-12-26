@@ -118,6 +118,15 @@ function unit:draw()
 		end
 	end
 	if (tentacles and tgl_tentacles) draw_tentacles(tentacles, main_clrs, state)
+	if type == "boss" then
+		circfill(x, y, 6, 7)
+		for i = 1, 32 do
+			local r = max(12 - i / 2, .5)
+			circfill(x + i * sin(t() / i), y + i * cos(t() / i), r, 7)
+			circfill(x + (i / 1.5) * sin(t() / i * 1.5), y + (i / 1.5) * cos(t() / i * 1.5), r, 7)
+			circfill(x + (i / 1.25) * sin(t() / i * 3), y + (i / 1.25) * cos(t() / i * 3), r, 7)
+		end
+	end
 	spr(sprite, x - 4, y - 4, 1, 1, flip)
 	-- print(state, x - 10, y + 10, 2)
 end
