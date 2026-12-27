@@ -31,7 +31,7 @@ e_turret = entity:new()
 quickset(
 	e_turret,
 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"turret,1.5,1.5,2,.75,25,48,33"
+	"turret,1.5,1.5,3,.75,25,64,33"
 )
 
 function init_entities()
@@ -99,7 +99,7 @@ function entity:update_alive()
 	local _ENV = self
 	local tgt = p
 	local dist = approx_dist(self, tgt)
-	if not is_empty(_G.enemies) and dist < 64 then
+	if not is_empty(_G.enemies) and dist < 65 then
 		local c = find_closest(self, _G.enemies, search_range)
 		if not is_empty(c) then
 			tgt = c

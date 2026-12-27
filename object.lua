@@ -94,7 +94,12 @@ function unit:update_spawning()
 	--blink when spawning
 	if frame < 45 then
 		if (frame % 5 < 2.5) then
-			sprite = 1
+			--to account for 2x2 boss size
+			if type == 'boss' then
+				sprite = 105
+			else
+				sprite = 1
+			end
 			tgl_tentacles = false
 		else
 			sprite = ss[2]
@@ -142,17 +147,24 @@ function unit:anim_move(f1, f2)
 	self:tgl_anim(30, f1, f2)
 end
 
-function unit:attack(tgt, f1, f2, is_friendly, is_boss)
+function unit:attack(tgt, f1, f2, is_friendly)
 	local _ENV = self
 	is_friendly = is_friendly or false
-	is_boss = is_boss or false
 	frame = 0
 	attframe += 1
-	if (not is_boss) self:tgl_anim(attspd, f1, f2, attframe)
+	self:tgl_anim(attspd, f1, f2, attframe)
 	if attframe == attspd then
 		attframe = 0
 		sfx(attack_sfx, 2)
-		self:shoot(tgt, is_friendly)
+		if type == "boss" then
+			local t = {}
+			for i = 1, 8 do
+				t = rand_in_circle(x, y, 128)
+				self:shoot(t, is_friendly)
+			end
+		else
+			self:shoot(tgt, is_friendly)
+		end
 	end
 end
 
@@ -169,6 +181,7 @@ function unit:shoot(tgt, is_friendly)
 		tgt = tgt,
 		friendly = is_friendly
 	})
+	--bullet comes out of boss' eye
 	if (type == "boss") b.x, b.y = b.x + 4, b.y + 4
 	add(bullets, b)
 end
