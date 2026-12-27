@@ -35,7 +35,7 @@ function update_spawner()
 		end
 	end
 	if btnp(❎) then
-		-- spawn_ens("b")
+		spawn_ens("b")
 		local r = rndf(0, 1)
 		if r > .3 then
 			spawn_ens("s")
@@ -174,7 +174,7 @@ function game_over()
 end
 
 function update_gameover_screen()
-	if btnp(5) then
+	if btnp(4) or btnp(5) then
 		reset_game()
 		_update = update_game
 		_draw = draw_game
@@ -183,10 +183,10 @@ end
 
 function draw_gameover_screen()
 	print("you died...", uix + 4, uiy + 46, 8)
-	print("press ctrl/cmd + r to restart", uix + 4, uiy + 54, 7)
+	print("press 🅾️ or ❎ to restart", uix + 4, uiy + 54, 7)
 	line(uix + 4, uiy + 63, uix + 120, uiy + 63, 1)
-	print("level:" .. tostr(plvl), uix + 4, uiy + 70, 13)
-	print("time:" .. tostr(round(playtime / 60)) .. "s")
-	print("healed:" .. tostr(healed_es_c))
+	print("level reached: " .. tostr(plvl), uix + 4, uiy + 70, 13)
+	print("time lasted: " .. tostr(round(playtime / 60)) .. " seconds")
+	print("units rezzed: " .. tostr(healed_es_c))
 	-- print("units perished: " .. tostr(dead_es_c))
 end

@@ -5,7 +5,7 @@ bullets = {}
 bullet = class:new()
 quickset(
     bullet,
-    "x,y,dx,dy,r,ix,iy,tx,ty,spd,frame,lifetime,tgl,is_friendly",
+    "x,y,dx,dy,r,ix,iy,tx,ty,spd,frame,lifetime,tgl,friendly",
     "0,0,0,0,2,0,0,0,0,2,1,90,false,false"
 )
 
@@ -36,7 +36,7 @@ function bullet:update()
     x -= dx * spd
     y -= dy * spd
     sync_pos(self)
-    if is_friendly then
+    if friendly then
         spd += .01
         for i, en in inext, enemies do
             self:col(en)
@@ -63,7 +63,7 @@ end
 function bullet:draw()
     local _ENV = self
     local c = 8
-    if (is_friendly) c = 10
+    if (friendly) c = 10
     line(x, y, x + dx * spd * 1.25, y + dy * spd * 1.25, c)
 end
 

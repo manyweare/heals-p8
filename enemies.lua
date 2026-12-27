@@ -45,7 +45,7 @@ en_boss = enemy:new({
 quickset(
 	en_boss,
 	"type,hp,hpmax,dmg,base_dmg,spd,xp,r,sprite,attspd,animspd,search_range",
-	"boss,50,50,.1,.1,-0.05,15,8,69,10,30,32"
+	"boss,50,50,.2,.2,-0.05,15,8,69,10,30,40"
 )
 
 function init_enemies()
