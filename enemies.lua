@@ -38,13 +38,14 @@ quickset(
 	"turret,5,5,1.25,1.25,-0.15,3,96,30,30,48"
 )
 
+--boss enemies have a larger r (radius) than other units
 en_boss = enemy:new({
-	ss = split("73,69,101,69,71")
+	ss = split("73,69,101,103,69,71")
 })
 quickset(
 	en_boss,
-	"type,hp,hpmax,dmg,base_dmg,spd,xp,sprite,attspd,animspd,search_range",
-	"boss,50,50,.1,.1,-0.45,15,69,5,15,48"
+	"type,hp,hpmax,dmg,base_dmg,spd,xp,r,sprite,attspd,animspd,search_range",
+	"boss,20,20,.5,.5,-0.02,15,8,69,20,30,40"
 )
 
 function init_enemies()

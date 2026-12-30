@@ -1,7 +1,7 @@
 -- main
 
 function _init()
-	version = "V0.4"
+	version = "V0.5"
 	-- map coords
 	map_x, map_y, playtime = 0, 0, 0
 	--color palette--

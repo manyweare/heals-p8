@@ -6,7 +6,7 @@ bullet = class:new()
 quickset(
     bullet,
     "x,y,dx,dy,r,ix,iy,tx,ty,spd,frame,lifetime,tgl,friendly",
-    "0,0,0,0,2,0,0,0,0,1,1,150,false,false"
+    "0,0,0,0,2,0,0,0,0,2,1,90,false,false"
 )
 
 function update_bullets()
@@ -24,7 +24,7 @@ end
 function bullet:update()
     local _ENV = self
     frame += 1
-    if frame > lifetime then
+    if frame > lifetime or spd == 0 then
         self:die()
         return
     end
@@ -35,14 +35,14 @@ function bullet:update()
     dx, dy = cos(dir), sin(dir)
     x -= dx * spd
     y -= dy * spd
-    spd += .1
     sync_pos(self)
     if friendly then
-        spd += .05
+        spd += .01
         for i, en in inext, enemies do
             self:col(en)
         end
     else
+        spd = max(0, spd - .025)
         if not self:col(p) then
             for i, e in inext, entities do
                 self:col(e)
@@ -51,9 +51,9 @@ function bullet:update()
     end
 end
 
-function bullet:col(a)
-    if col(self, self.r, a, a.r) then
-        a:take_dmg(self.dmg)
+function bullet:col(u)
+    if col(self, self.r, u, u.r) then
+        u:take_dmg(self.dmg)
         self:die()
         return true
     end

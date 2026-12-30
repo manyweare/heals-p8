@@ -4,6 +4,8 @@ function init_ui()
 	uix, uiy, uih, uiw = 0, 0, 8, 127
 	uif, uisel, uixp, uispr = 1, 1, 0, { 5, 6 }
 	lvlup_f, lvlup_clr, lvlup_tgl = 0, 7, true
+	heals_spr = { 22, 23, 24, 25, 26 }
+	ts, tm = 0, 0
 	all_es = {}
 end
 
@@ -12,6 +14,12 @@ function update_ui()
 	if (uif > 30) uif = 1
 	uix, uiy = camx, camy
 	uixp = min((curxp / xpmax) * uiw, uiw)
+	--playtime display
+	if (playtime % 30 == 0) ts += 1
+	if playtime % 1800 == 0 then
+		ts = 0
+		tm += 1
+	end
 end
 
 function update_lvlup()
@@ -37,19 +45,20 @@ function update_lvlup()
 end
 
 function draw_ui()
-	print(version, uix + 112, uiy + 122, 0)
+	local s = tostr(ts) .. "S"
+	if (ts < 10) s = "0" .. s
+	local t = s
+	if (tm > 0) t = tostr(tm) .. "M" .. s
+	print(t, uix + 1, uiy + 121, 2)
 	print(version, uix + 111, uiy + 121, 2)
-	print(tostr(round(playtime / 30)), uix + 1, uiy + 121, 2)
 end
 
 function draw_hud()
-	--current live entities
-	spr(uispr[2], uix + 10, uiy + 1)
-	print(":" .. tostr(#entities), uix + 18, uiy + 3, 7)
-	--text
-	print("lvl:" .. tostr(plvl), uix + 92, uiy + 3, 7)
+	draw_ui()
+	--bars
 	d_xp_bar()
 	d_hp_bar(p)
+	--offscreen marker
 	all_es = { entities, spawning_es }
 	for k, v in inext, all_es do
 		for i, e in inext, v do
@@ -58,41 +67,67 @@ function draw_hud()
 		end
 	end
 	line()
+	--
+	local hudx, hudy = uix + 3, uiy + 3
+	--current live entities
+	spr(uispr[2], hudx, hudy - 2)
+	print(":" .. tostr(#entities), hudx + 8, hudy, 7)
+	--level text
+	print("lvl:" .. tostr(plvl), hudx + 51, hudy, 7)
+	--currrent heals icons
+	for i = 1, #curr_heals do
+		spr(curr_heals[i].spr, 118 - 10 * (i - 1), hudy)
+	end
 end
 
 function draw_lvlup()
 	if lvlup_f > 0 then
 		lvlup_fx()
 		lvlup_clr = 7
-		if lvlup_tgl then lvlup_clr = 11 end
+		if (lvlup_tgl) lvlup_clr = 11
 		print("lvl up!", px - 8, py - 5 - (lvlup_f / 2), lvlup_clr)
 		if (lvlup_f % 3 == 0) lvlup_tgl = not lvlup_tgl
 	end
-	--bg
-	local bgclr, bgx, bgy, bgw, bgh = 1, uix + 2, uiy + 42, uix + 42, uiy + 78
-	rectfill(bgx + 1, bgy + 1, bgw + 1, bgh + 1, bgclr)
+	--backgrounds
+	local bgclr, bgx, bgy, bgw, bgh = 1, uix + 4, uiy + 4, uix + 122, uiy + 40
+	--options bg
 	rectfill(bgx, bgy, bgw, bgh, 0)
 	rect(bgx, bgy, bgw, bgh, bgclr)
 	--text
-	print("select:", bgx + 4, bgy + 4, 7)
+	local txtx, txty = bgx + 4, bgy + 4
+	local txt_clr = 13
+	if (uif % 30 < 15) txt_clr = 12
+	print("select upgrade:", txtx, txty, txt_clr)
+	--heal options
 	for i = 1, #lvlup_options do
-		local lvl, clr = 1, 7
-		--if player already has this heal,
-		--show the next level of the heal
-		if count(curr_heals, lvlup_options[i]) > 0 then
-			lvl = lvlup_options[i].lvl + 1
+		--token saving caching
+		local lvlup_option = lvlup_options[i]
+		local lvlup_name, lvlup_desc = lvlup_option.name, lvlup_option.desc
+		local lvl_info = " (new)"
+		--if player already has this heal, show the next level of the heal
+		if count(curr_heals, lvlup_option) > 0 then
+			lvl_info = " lvl" .. tostr(lvlup_option.lvl + 1)
 		end
 		if (i == uisel) then
-			clr = 11
 			print(
-				lvlup_options[i].name .. " " .. tostr(lvl),
-				bgx + 5, bgy + 5 + (i * 8), bgclr
+				lvlup_name .. lvl_info .. " (" .. lvlup_desc .. ")",
+				txtx + 1, txty + 1 + (i * 8), bgclr
+			)
+			print(
+				lvlup_name .. lvl_info .. " (" .. lvlup_desc .. ")",
+				txtx, txty + (i * 8), 11
+			)
+		else
+			print(
+				lvlup_name .. lvl_info,
+				txtx, txty + (i * 8), 7
 			)
 		end
-		print(
-			lvlup_options[i].name .. " " .. tostr(lvl),
-			bgx + 4, bgy + 4 + (i * 8), clr
-		)
+		--descriptions
+		-- print(
+		-- 	lvlup_name .. ": " .. lvlup_desc,
+		-- 	bgx + 4, bgy + 78 + (i * 8), 1
+		-- )
 	end
 end
 

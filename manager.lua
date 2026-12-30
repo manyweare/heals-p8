@@ -5,7 +5,7 @@ live_es_c, spawning_es_c, dead_es_c, healed_es_c = 0, 0, 0, 0
 --enemy counters
 live_ens_c, spawning_ens_c, dead_ens_c, en_wave_c = 0, 0, 0, 0
 --manager stats
-xpmax, xpmod, lvl_cap, boss_is_active = 5, 1, 25, false
+spawn_timer, xpmax, xpmod, lvl_cap, boss_is_active = 90, 5, 1, 25, false
 
 function init_manager()
 	lvlup_options = {}
@@ -16,17 +16,8 @@ function resume_game()
 	_draw = draw_game
 end
 
-function cheat()
-	-- if btn(4) then
-	-- 	lvlup()
-	-- 	_update = update_upgrade
-	-- 	_draw = draw_upgrade
-	-- end
-end
-
 function update_spawner()
-	-- debug --
-	if btnp(🅾️) then
+	if (live_es_c + spawning_es_c < 5) and (playtime % spawn_timer == 0) then
 		local r = rndf(0, 1)
 		if r > .3 then
 			spawn_es("tu")
@@ -34,26 +25,21 @@ function update_spawner()
 			spawn_es("t")
 		end
 	end
-	if btnp(❎) then
+	-- debug --
+	if btnp(🅾️) then
 		spawn_ens("b")
-		-- local r = rndf(0, 1)
-		-- if r > .3 then
-		-- 	spawn_ens("s")
-		-- elseif r < .3 and r > .1 then
-		-- 	spawn_ens("t")
-		-- else
-		-- 	spawn_ens("m")
-		-- end
+	end
+	if btnp(❎) then
+		local r = rndf(0, 1)
+		if r > .3 then
+			spawn_ens("s", 5)
+		elseif r < .3 and r > .1 then
+			spawn_ens("t", 3)
+		else
+			spawn_ens("m", 3)
+		end
 		en_wave_c += 1
 	end
-	--start spawning bosses and entities after 2m
-	--     --miniboss every 3m
-	--         --spawn miniboss
-	--         --spawn adds
-	--     --final boss at 10m
-	--         --spawn boss
-	--         --spawn adds
-	--     --entity spawning--
 end
 
 function spawn_ens(class, num)
@@ -148,7 +134,6 @@ function lvlup()
 		-- add(p.tentacles, create_tentacle(59, 59, 2.2, 1, 7, split("7, 7, 7, 9")))
 		--lengthen tentacles
 		for i, t in inext, p.tentacles do
-			-- t.r1 += .2
 			t.length += 1
 			t.max_length += 1
 		end
@@ -164,29 +149,26 @@ function lvlup()
 		if (count(lvlup_options, r) == 0) add(lvlup_options, r)
 	end
 	--change states
-	_update = update_upgrade
-	_draw = draw_upgrade
+	_update, _draw = update_upgrade, draw_upgrade
 end
 
 function game_over()
-	_update = update_gameover
-	_draw = draw_gameover
+	_update, _draw = update_gameover, draw_gameover
 end
 
 function update_gameover_screen()
-	if btnp(5) then
+	if btnp(4) or btnp(5) then
 		reset_game()
-		_update = update_game
-		_draw = draw_game
+		_update, _draw = update_game, draw_game
 	end
 end
 
 function draw_gameover_screen()
 	print("you died...", uix + 4, uiy + 46, 8)
-	print("press ctrl/cmd + r to restart", uix + 4, uiy + 54, 7)
+	print("press 🅾️ or ❎ to restart", uix + 4, uiy + 54, 7)
 	line(uix + 4, uiy + 63, uix + 120, uiy + 63, 1)
-	print("level:" .. tostr(plvl), uix + 4, uiy + 70, 13)
-	print("time:" .. tostr(round(playtime / 60)) .. "s")
-	print("healed:" .. tostr(healed_es_c))
+	print("level reached: " .. tostr(plvl), uix + 4, uiy + 70, 13)
+	print("time lasted: " .. tostr(round(playtime / 60)) .. " seconds")
+	print("units rezzed: " .. tostr(healed_es_c))
 	-- print("units perished: " .. tostr(dead_es_c))
 end
