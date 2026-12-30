@@ -3,6 +3,7 @@
 --init--------------------------
 
 function init_game()
+    playtime = 0
     init_map()
     init_player()
     init_ui()
@@ -46,7 +47,6 @@ function update_game()
     update_fx()
     update_cam()
     update_map()
-    cheat()
 end
 
 function update_upgrade()
@@ -83,7 +83,7 @@ function draw_game()
     draw_heals()
     draw_bullets()
     draw_range()
-    draw_ui()
+    -- draw_ui()
     draw_hud()
     camera(camx, camy)
     -- printh("mem:" .. tostr(stat(0)), "log.p8l", true)
@@ -102,7 +102,7 @@ function draw_upgrade()
     draw_fx()
     draw_player()
     -- draw_items()
-    draw_ui()
+    -- draw_ui()
     draw_lvlup()
     camera(camx, camy)
 end

@@ -134,7 +134,6 @@ function lvlup()
 		-- add(p.tentacles, create_tentacle(59, 59, 2.2, 1, 7, split("7, 7, 7, 9")))
 		--lengthen tentacles
 		for i, t in inext, p.tentacles do
-			-- t.r1 += .2
 			t.length += 1
 			t.max_length += 1
 		end
@@ -150,20 +149,17 @@ function lvlup()
 		if (count(lvlup_options, r) == 0) add(lvlup_options, r)
 	end
 	--change states
-	_update = update_upgrade
-	_draw = draw_upgrade
+	_update, _draw = update_upgrade, draw_upgrade
 end
 
 function game_over()
-	_update = update_gameover
-	_draw = draw_gameover
+	_update, _draw = update_gameover, draw_gameover
 end
 
 function update_gameover_screen()
 	if btnp(4) or btnp(5) then
 		reset_game()
-		_update = update_game
-		_draw = draw_game
+		_update, _draw = update_game, draw_game
 	end
 end
 

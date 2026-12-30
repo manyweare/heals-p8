@@ -16,7 +16,7 @@ beam = heal:new({
 	new_heal = function() new_beam_heal() end,
 	draw = function(self) self:d_beam_heal() end
 })
-quickset(beam, "type,name,desc,pwr,freq", "beam,beam,s+++ h+++ a+,1,15")
+quickset(beam, "type,name,desc,pwr,freq,spr", "beam,beam,s+++ h+++ a+,1,15,22")
 
 -- CHAIN --
 chain = heal:new({
@@ -24,14 +24,14 @@ chain = heal:new({
 	new_heal = function() new_chain_heal() end,
 	draw = function(self) self:d_chain_heal() end
 })
-quickset(chain, "type,name,desc,pwr,freq,src,num_chains,lt", "chain,chain,s++ h++ a++,2,60,{},3,20")
+quickset(chain, "type,name,desc,pwr,freq,src,num_chains,lt,spr", "chain,chain,s++ h++ a++,2,60,{},3,20,23")
 
 -- AURA --
 aoe = heal:new({
 	range = hrange,
 	new_heal = function() new_aoe_heal() end
 })
-quickset(aoe, "type,name,desc,pwr,freq,clrs", "aoe,aura,s+++ h+ a++++,.25,30,{10|3|15}")
+quickset(aoe, "type,name,desc,pwr,freq,clrs,spr", "aoe,aura,s+++ h+ a++++,.25,30,{10|3|15},26")
 
 -- BOMB --
 proj = heal:new({
@@ -39,7 +39,7 @@ proj = heal:new({
 	new_heal = function() new_proj_heal() end,
 	draw = function(self) self:d_proj_heal() end
 })
-quickset(proj, "type,name,desc,pwr,freq,spd,spr,lt,range,burst_range", "projectile,bomb,s+ h++++ a+++,4,90,.25,53,90,128,24")
+quickset(proj, "type,name,desc,pwr,freq,spd,spr,lt,range,burst_range,spr", "projectile,bomb,s+ h++++ a+++,4,90,.25,53,90,128,24,25")
 
 -- ORBS --
 orb = heal:new({
@@ -47,7 +47,7 @@ orb = heal:new({
 	new_heal = function() new_orb_heal() end,
 	draw = function(self) self:d_orb_heal() end
 })
-quickset(orb, "type,name,desc,pwr,freq,spd,lt,burst_range,orb_index,size", "orb,orbs,s+++ h++ a++,2,30,.35,300,18,1,1")
+quickset(orb, "type,name,desc,pwr,freq,spd,lt,burst_range,orb_index,size,spr", "orb,orbs,s+++ h++ a++,2,30,.35,300,18,1,1,24")
 
 function init_heals()
 	-- player abilities
@@ -174,9 +174,7 @@ function new_proj_heal()
 	--fires at most hurt entity or random if none found
 	local _nearby = nearby(p, entities, proj.range)
 	local _tgt = most_hurt(_nearby)
-	if is_empty(_tgt) then
-		_tgt = rnd(_nearby)
-	end
+	if (is_empty(_tgt)) _tgt = rnd(_nearby)
 	if not is_empty(_tgt) then
 		local h = proj:new({
 			tgt = _tgt,
