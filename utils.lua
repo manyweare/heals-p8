@@ -67,7 +67,7 @@ function log2(n)
 		f = n * (1 / i - f)
 	end
 	t += f
-	-- to change base, change the divisor below to ln(base)
+	--to change base, change the divisor below to ln(base)
 	return t / 0.69314
 end
 
@@ -160,7 +160,7 @@ function is_moving(e)
 	return false
 end
 
--- update position relative to player's  for scrolling map
+-- update position relative to player's for scrolling map
 function sync_pos(a)
 	a.x += psx
 	a.y += psy
@@ -194,6 +194,7 @@ end
 -- 	return b0 * 0.9609 + a0 * 0.3984
 -- end
 
+--adapted from @musurca (https://www.lexaloffle.com/bbs/?tid=36059)
 function approx_dist(a, b)
 	local dx, dy = b.x - a.x, b.y - a.y
 	dx, dy = dx ^^ (dx >> 31), dy ^^ (dy >> 31)

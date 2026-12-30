@@ -68,31 +68,44 @@ function draw_lvlup()
 		print("lvl up!", px - 8, py - 5 - (lvlup_f / 2), lvlup_clr)
 		if (lvlup_f % 3 == 0) lvlup_tgl = not lvlup_tgl
 	end
-	--bg
-	local bgclr, bgx, bgy, bgw, bgh = 1, uix + 2, uiy + 42, uix + 42, uiy + 78
+	--backgrounds
+	local bgclr, bgx, bgy, bgw, bgh = 1, uix + 4, uiy + 4, uix + 122, uiy + 40
+	--options bg
 	rectfill(bgx + 1, bgy + 1, bgw + 1, bgh + 1, bgclr)
 	rectfill(bgx, bgy, bgw, bgh, 0)
 	rect(bgx, bgy, bgw, bgh, bgclr)
 	--text
-	print("select:", bgx + 4, bgy + 4, 7)
+	if (uif % 30 < 15) print("select upgrade:", bgx + 4, bgy + 4, 13)
+	--heal options
 	for i = 1, #lvlup_options do
-		local lvl, clr = 1, 7
-		--if player already has this heal,
-		--show the next level of the heal
+		local lvl, lvl_info, clr = 1, " lvl" .. tostr(lvl), 7
+		--if player already has this heal, show the next level of the heal
 		if count(curr_heals, lvlup_options[i]) > 0 then
-			lvl = lvlup_options[i].lvl + 1
+			lvl_info = " lvl" .. tostr(lvlup_options[i].lvl + 1)
+		else
+			lvl_info = " (new)"
 		end
 		if (i == uisel) then
 			clr = 11
 			print(
-				lvlup_options[i].name .. " " .. tostr(lvl),
+				lvlup_options[i].name .. lvl_info .. " (" .. lvlup_options[i].desc .. ")",
 				bgx + 5, bgy + 5 + (i * 8), bgclr
 			)
+			print(
+				lvlup_options[i].name .. lvl_info .. " (" .. lvlup_options[i].desc .. ")",
+				bgx + 4, bgy + 4 + (i * 8), clr
+			)
+		else
+			print(
+				lvlup_options[i].name .. lvl_info,
+				bgx + 4, bgy + 4 + (i * 8), clr
+			)
 		end
-		print(
-			lvlup_options[i].name .. " " .. tostr(lvl),
-			bgx + 4, bgy + 4 + (i * 8), clr
-		)
+		--descriptions
+		-- print(
+		-- 	lvlup_options[i].name .. ": " .. lvlup_options[i].desc,
+		-- 	bgx + 4, bgy + 78 + (i * 8), 1
+		-- )
 	end
 end
 

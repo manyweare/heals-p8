@@ -72,7 +72,7 @@ function p:draw()
 	spr(sprite, 59 + xo, 59 + yo, 1, 1)
 end
 
--- from Beckon the Hellspawn
+--adapted from Beckon the Hellspawn
 -- TODO: add author
 function get_inputs()
 	--register last inputs
