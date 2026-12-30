@@ -1,10 +1,13 @@
 --ui
 
 function init_ui()
-	uix, uiy, uih, uiw = 0, 0, 8, 127
+	uix, uiy, uiw, uih = 0, 0, 127, 8
 	uif, uisel, uixp, uispr = 1, 1, 0, { 5, 6 }
-	lvlup_f, lvlup_clr, lvlup_tgl = 0, 7, true
-	heals_spr = { 22, 23, 24, 25, 26 }
+	bgclr, bgx, bgy, bgw, bgh = 1, uix, uiy, uiw, uih + 36
+	txtx, txty = bgx + 18, bgy + 9
+	hudx, hudy = uix + 3, uiy + 3
+	lvlup_f, lvlup_clr, stxt_clr = 0, 7, 6
+	heals_spr = split("22,23,24,25,26")
 	ts, tm = 0, 0
 	all_es = {}
 end
@@ -24,7 +27,7 @@ end
 
 function update_lvlup()
 	if (lvlup_f > 0) lvlup_f += 1
-	if (lvlup_f > 30) lvlup_f = 0
+	if (lvlup_f > 60) lvlup_f = 0
 	--up
 	if (btnp(2)) uisel = max(uisel - 1, 1)
 	--down
@@ -68,66 +71,60 @@ function draw_hud()
 	end
 	line()
 	--
-	local hudx, hudy = uix + 3, uiy + 3
+	-- local hudx, hudy = uix + 3, uiy + 3
 	--current live entities
 	spr(uispr[2], hudx, hudy - 2)
 	print(":" .. tostr(#entities), hudx + 8, hudy, 7)
 	--level text
-	print("lvl:" .. tostr(plvl), hudx + 51, hudy, 7)
+	print("LVL" .. tostr(plvl), hudx + 51, hudy, 1)
 	--currrent heals icons
 	for i = 1, #curr_heals do
-		spr(curr_heals[i].spr, 118 - 10 * (i - 1), hudy)
+		spr(curr_heals[i].spr, 118 - 10 * (i - 1), hudy - 1)
 	end
 end
 
 function draw_lvlup()
 	if lvlup_f > 0 then
 		lvlup_fx()
-		lvlup_clr = 7
-		if (lvlup_tgl) lvlup_clr = 11
-		print("lvl up!", px - 8, py - 5 - (lvlup_f / 2), lvlup_clr)
-		if (lvlup_f % 3 == 0) lvlup_tgl = not lvlup_tgl
+		if lvlup_f % 7 < 4 then
+			lvlup_clr = 11
+		else
+			lvlup_clr = 7
+		end
+		print("LVL UP!", px - 12, py + 12 - (lvlup_f / 2), lvlup_clr)
 	end
-	--backgrounds
-	local bgclr, bgx, bgy, bgw, bgh = 1, uix + 4, uiy + 4, uix + 122, uiy + 40
-	--options bg
+	--background
+	fillp(0xa5a5)
 	rectfill(bgx, bgy, bgw, bgh, 0)
-	rect(bgx, bgy, bgw, bgh, bgclr)
-	--text
-	local txtx, txty = bgx + 4, bgy + 4
-	local txt_clr = 13
-	if (uif % 30 < 15) txt_clr = 12
-	print("select upgrade:", txtx, txty, txt_clr)
-	--heal options
+	fillp()
+	--select text
+	if (uif % 7 < 4) then
+		stxt_clr = 6
+	else
+		stxt_clr = 7
+	end
+	print("⬆️⬇️ select -> ❎ upgrade", txtx - 10, txty - 3, stxt_clr)
+	--heal options text
 	for i = 1, #lvlup_options do
 		--token saving caching
 		local lvlup_option = lvlup_options[i]
 		local lvlup_name, lvlup_desc = lvlup_option.name, lvlup_option.desc
-		local lvl_info = " (new)"
+		local lvl_info = " NEW!"
 		--if player already has this heal, show the next level of the heal
 		if count(curr_heals, lvlup_option) > 0 then
-			lvl_info = " lvl" .. tostr(lvlup_option.lvl + 1)
+			lvl_info = " LVL" .. tostr(lvlup_option.lvl + 1)
 		end
+		--heal icons
+		spr(lvlup_option.spr, txtx - 11, txty - 2 + (i * 9))
+		--ui selection styling
 		if (i == uisel) then
-			print(
-				lvlup_name .. lvl_info .. " (" .. lvlup_desc .. ")",
-				txtx + 1, txty + 1 + (i * 8), bgclr
-			)
-			print(
-				lvlup_name .. lvl_info .. " (" .. lvlup_desc .. ")",
-				txtx, txty + (i * 8), 11
-			)
+			print(lvlup_name .. lvl_info, txtx + 1, txty + 1 + (i * 9), bgclr)
+			print(lvlup_name .. lvl_info, txtx, txty + (i * 9), 11)
 		else
-			print(
-				lvlup_name .. lvl_info,
-				txtx, txty + (i * 8), 7
-			)
+			print(lvlup_name .. lvl_info, txtx, txty + (i * 9), 7)
 		end
 		--descriptions
-		-- print(
-		-- 	lvlup_name .. ": " .. lvlup_desc,
-		-- 	bgx + 4, bgy + 78 + (i * 8), 1
-		-- )
+		print(lvlup_desc, txtx + 44, txty + (i * 9), 1)
 	end
 end
 

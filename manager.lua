@@ -27,7 +27,13 @@ function update_spawner()
 	end
 	-- debug --
 	if btnp(🅾️) then
-		spawn_ens("b")
+		-- spawn_ens("b")
+		local r = rndf(0, 1)
+		if r > .3 then
+			spawn_es("tu")
+		else
+			spawn_es("t")
+		end
 	end
 	if btnp(❎) then
 		local r = rndf(0, 1)
