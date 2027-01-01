@@ -8,7 +8,7 @@ function update_fx()
 	for i, f in inext, fx do
 		local c, r, t, lt, clrs = f.c, f.r, f.t, f.lt, f.clrs
 		t += 1
-		if t > lt then del(fx, f) end
+		if (t > lt) del(fx, f)
 		local ratio = t / lt
 		if f.is_sw then
 			r += f.maxr / lt
@@ -25,14 +25,11 @@ function update_fx()
 			if ratio < 1 / #clrs then
 				c = clrs[1]
 			elseif ratio < 2 / #clrs then
-				c = clrs[2]
-				r = 3 * (r / 4)
+				c, r = clrs[2], 3 * (r / 4)
 			elseif ratio < 3 / #clrs then
-				c = clrs[3]
-				r = r / 2
+				c, r = clrs[3], r / 2
 			else
-				c = clrs[4]
-				r = r / 4
+				c, r = clrs[4], r / 4
 			end
 		end
 		f.r, f.c, f.t = r, c, t
@@ -83,7 +80,7 @@ function lvlup_fx()
 			rndi(15, 30),
 			rndf(-1, 1),
 			rndf(-1, 1),
-			rndi(3, 4),
+			rndi(2, 3),
 			split("7,10,9,2")
 		)
 	end
@@ -185,7 +182,7 @@ function explode(x, y, r, t, num)
 		0,
 		0,
 		r,
-		split("10,3,15,2"),
+		split("11,3,15,2"),
 		true
 	)
 end

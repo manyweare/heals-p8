@@ -5,7 +5,11 @@ base_hrange, hrange = 42, 42
 
 -- heal class
 heal = class:new()
-quickset(heal, "lvl,lt,tmr,clrs,heal_sfx", "1,8,0,{9|11|10|3},4")
+quickset(
+	heal,
+	"lvl,lt,tmr,clrs,heal_sfx",
+	"1,8,0,{9|11|10|3},4"
+)
 
 -- sub-classes --
 
@@ -16,7 +20,11 @@ beam = heal:new({
 	new_heal = function() new_beam_heal() end,
 	draw = function(self) self:d_beam_heal() end
 })
-quickset(beam, "type,name,desc,pwr,freq,spr", "beam,beam,s+++ h+++ a+,1,15,22")
+quickset(
+	beam,
+	"type,name,stats,pwr,freq,spr",
+	"beam,beam,{3|3|1},1,15,22"
+)
 
 -- CHAIN --
 chain = heal:new({
@@ -24,14 +32,22 @@ chain = heal:new({
 	new_heal = function() new_chain_heal() end,
 	draw = function(self) self:d_chain_heal() end
 })
-quickset(chain, "type,name,desc,pwr,freq,src,num_chains,lt,spr", "chain,chain,s++ h++ a++,2,60,{},3,20,23")
+quickset(
+	chain,
+	"type,name,stats,pwr,freq,src,num_chains,lt,spr",
+	"chain,chain,{2|2|2},2,60,{},3,20,23"
+)
 
 -- AURA --
 aoe = heal:new({
 	range = hrange,
 	new_heal = function() new_aoe_heal() end
 })
-quickset(aoe, "type,name,desc,pwr,freq,clrs,spr", "aoe,aura,s+++ h+ a++++,.25,30,{10|3|15},26")
+quickset(
+	aoe,
+	"type,name,stats,pwr,freq,clrs,spr",
+	"aoe,aura,{1|3|4},.25,30,{10|3|15},26"
+)
 
 -- BOMB --
 proj = heal:new({
@@ -39,7 +55,11 @@ proj = heal:new({
 	new_heal = function() new_proj_heal() end,
 	draw = function(self) self:d_proj_heal() end
 })
-quickset(proj, "type,name,desc,pwr,freq,spd,spr,lt,range,burst_range,spr", "projectile,bomb,s+ h++++ a+++,4,90,.25,53,90,128,24,25")
+quickset(
+	proj,
+	"type,name,stats,pwr,freq,spd,spr,lt,range,burst_range,spr",
+	"projectile,bomb,{4|1|3},4,90,.25,53,90,128,24,25"
+)
 
 -- ORBS --
 orb = heal:new({
@@ -47,7 +67,11 @@ orb = heal:new({
 	new_heal = function() new_orb_heal() end,
 	draw = function(self) self:d_orb_heal() end
 })
-quickset(orb, "type,name,desc,pwr,freq,spd,lt,burst_range,orb_index,size,spr", "orb,orbs,s+++ h++ a++,2,30,.35,300,18,1,1,24")
+quickset(
+	orb,
+	"type,name,stats,pwr,freq,spd,lt,burst_range,orb_index,size,spr",
+	"orb,orbs,{2|3|2},2,30,.35,300,18,1,1,24"
+)
 
 function init_heals()
 	-- player abilities
@@ -298,12 +322,13 @@ end
 function heal:d_chain_heal()
 	local _ENV = self
 	local start, target = src, tgt
-	local seg = { x0 = src.x, y0 = src.y, x1 = 0, y1 = 0 }
+	-- local seg = { x0 = src.x, y0 = src.y, x1 = 0, y1 = 0 }
+	local sx0, sy0, sx1, sy1 = src.x, src.y, 0, 0
 	local clr, segs = 15, 4
 	for i = 1, segs do
-		seg.x1 = start.x + ((target.x - start.x) * (i / segs)) + rndf(-1, 1)
-		seg.y1 = start.y + ((target.y - start.y) * (i / segs)) + rndf(-1, 1)
-		seg.x0, seg.y0 = start.x, start.y
+		sx1 = start.x + ((target.x - start.x) * (i / segs)) + rndf(-1, 1)
+		sy1 = start.y + ((target.y - start.y) * (i / segs)) + rndf(-1, 1)
+		sx0, sy0 = start.x, start.y
 		if (lt > 10) then
 			clr = clrs[1]
 		elseif (lt > 3) then
@@ -311,8 +336,8 @@ function heal:d_chain_heal()
 		else
 			clr = clrs[4]
 		end
-		line(seg.x0, seg.y0, seg.x1, seg.y1, clr)
-		start = vector(seg.x1, seg.y1)
+		line(sx0, sy0, sx1, sy1, clr)
+		start = vector(sx1, sy1)
 	end
 end
 

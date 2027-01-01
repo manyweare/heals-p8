@@ -85,11 +85,7 @@ function get_inputs()
 	end
 	--assign direction values
 	for x = 1, 4 do
-		if inputs[x] then
-			input_data[x] = 1
-		else
-			input_data[x] = 0
-		end
+		input_data[x] = inputs[x] and 1 or 0
 	end
 end
 
@@ -118,11 +114,7 @@ function p:anim()
 	if frame == animspd then
 		frame = 0
 		--blink randomly
-		if rnd() > .15 then
-			sprite = ss[2]
-		else
-			sprite = ss[1]
-		end
+		sprite = (rnd() > .15) and ss[2] or ss[1]
 	end
 end
 
@@ -149,8 +141,6 @@ function draw_range()
 		circ(63, 63, hrange + i, 0)
 	end
 	fillp()
-	-- circ(62, 63, hrange, 2)
-	-- circ(63, 62, hrange, 2)
 	-- circ(63, 63, hrange, 2)
 	poke(0x5f34, 0x2)
 	circfill(63, 63, 64, 0 | 0x1800)

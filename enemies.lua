@@ -48,33 +48,26 @@ quickset(
 	"boss,20,20,.5,.5,-0.02,15,8,69,20,30,40"
 )
 
+-------------------------------------
+
 function init_enemies()
 	enemies, spawning_ens, dead_ens = {}, {}, {}
 end
 
 function update_enemies()
-	local all_ens = { enemies, spawning_ens, dead_ens }
-	for i, v in inext, all_ens do
-		for i, en in inext, v do
-			en:update()
-		end
-	end
+	update_units({ enemies, spawning_ens, dead_ens })
 end
 
 function draw_enemies()
-	local all_ens = { enemies, spawning_ens }
-	for i, v in inext, all_ens do
-		for i, en in inext, v do
-			en:draw()
-		end
-	end
+	draw_units({ enemies, spawning_ens })
 end
 
 --separate function to draw on different z-index
 function draw_dead_ens()
-	for i, en in inext, dead_ens do
-		en:draw()
-	end
+	draw_units({ dead_ens })
+	-- for i, en in inext, dead_ens do
+	-- 	en:draw()
+	-- end
 end
 
 function enemy:update_alive()
@@ -121,7 +114,6 @@ function enemy:come_alive()
 end
 
 function enemy:destroy()
-	local _ENV = self
 	self.sprite = self.ss[1]
 	drop_xp(vector(self.x, self.y), self.xp)
 	live_ens_c -= 1

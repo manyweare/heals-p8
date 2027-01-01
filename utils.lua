@@ -91,6 +91,30 @@ function cat(...)
 	return f
 end
 
+--calls functions from a table of stringnames
+function call(s)
+	local t = split(s)
+	for i, f in inext, t do
+		_G[f]()
+	end
+end
+
+function update_units(t)
+	for k, v in inext, t do
+		for i, u in inext, v do
+			u:update()
+		end
+	end
+end
+
+function draw_units(t)
+	for k, v in inext, t do
+		for i, u in inext, v do
+			u:draw()
+		end
+	end
+end
+
 --by @magic_chopstick (https://www.lexaloffle.com/bbs/?tid=151352)
 function quickset(obj, keys, vals)
 	local v, k = split(vals), split(keys)

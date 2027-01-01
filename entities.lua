@@ -34,33 +34,26 @@ quickset(
 	"turret,1.5,1.5,3,.75,25,64,33"
 )
 
+-----------------------------------
+
 function init_entities()
 	entities, spawning_es, dead_es = {}, {}, {}
 end
 
 function update_entities()
-	local all_es = { entities, spawning_es, dead_es }
-	for k, v in inext, all_es do
-		for i, e in inext, v do
-			e:update()
-		end
-	end
+	update_units({ entities, spawning_es, dead_es })
 end
 
 function draw_entities()
-	local all_es = { entities, spawning_es }
-	for i, v in inext, all_es do
-		for i, e in inext, v do
-			e:draw()
-		end
-	end
+	draw_units({ entities, spawning_es })
 end
 
 --separate function to be drawn in different z-index
 function draw_dead_es()
-	for i, e in inext, dead_es do
-		e:draw()
-	end
+	draw_units({ dead_es })
+	-- for i, e in inext, dead_es do
+	-- 	e:draw()
+	-- end
 end
 
 function entity:update_decaying()

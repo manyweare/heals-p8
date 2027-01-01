@@ -1,11 +1,11 @@
 --manager
 
 --entity counters
-live_es_c, spawning_es_c, dead_es_c, healed_es_c = 0, 0, 0, 0
+max_es, live_es_c, spawning_es_c, dead_es_c, healed_es_c = 3, 0, 0, 0, 0
 --enemy counters
-live_ens_c, spawning_ens_c, dead_ens_c, en_wave_c = 0, 0, 0, 0
+max_ens, live_ens_c, spawning_ens_c, dead_ens_c, en_wave_c = 5, 0, 0, 0, 0
 --manager stats
-spawn_timer, xpmax, xpmod, lvl_cap, boss_is_active = 90, 5, 1, 25, false
+e_timer, en_timer, xpmax, xpmod, lvl_cap, boss_is_active = 90, 180, 5, 1, 25, false
 
 function init_manager()
 	lvlup_options = {}
@@ -17,34 +17,35 @@ function resume_game()
 end
 
 function update_spawner()
-	if (live_es_c + spawning_es_c < 5) and (playtime % spawn_timer == 0) then
-		local r = rndf(0, 1)
-		if r > .3 then
-			spawn_es("tu")
-		else
-			spawn_es("t")
-		end
-	end
+	--entity spawning
+	if ((playtime % e_timer == 0) and (live_es_c + spawning_es_c < max_es)) spawn_rnd_es()
+	--enemy spawning
+	if ((playtime % en_timer == 0) and (live_ens_c + spawning_ens_c < max_ens)) spawn_rnd_ens()
 	-- debug --
-	if btnp(🅾️) then
-		-- spawn_ens("b")
+	if (btnp(🅾️)) spawn_rnd_es()
+	if (btnp(❎)) spawn_rnd_ens()
+end
+
+function spawn_rnd_ens()
+	for i = 1, max_ens - live_ens_c + spawning_ens_c do
 		local r = rndf(0, 1)
-		if r > .3 then
-			spawn_es("tu")
+		if r >= .5 then
+			spawn_ens("s")
+		elseif r < .5 and r > .1 then
+			spawn_ens("t")
 		else
-			spawn_es("t")
+			spawn_ens("m")
 		end
 	end
-	if btnp(❎) then
-		local r = rndf(0, 1)
-		if r > .3 then
-			spawn_ens("s", 5)
-		elseif r < .3 and r > .1 then
-			spawn_ens("t", 3)
-		else
-			spawn_ens("m", 3)
-		end
-		en_wave_c += 1
+	en_wave_c += 1
+end
+
+function spawn_rnd_es()
+	local r = rndf(0, 1)
+	if r > .3 then
+		spawn_es("turret")
+	else
+		spawn_es("tank")
 	end
 end
 
@@ -77,13 +78,13 @@ function spawn_es(class, num)
 				flip = rnd() < .5,
 				main_clrs = split("7, 7, 7, 15")
 			}
-			if class == "t" then
+			if class == "tank" then
 				e = e_tank:new(_e)
 				e.tentacles = create_tentacles(4, e.x, e.y, 2.5, 1, 7, e.main_clrs)
 				-- elseif class == "m" then
 				-- 	e = e_melee:new(_e)
 				-- 	e.tentacles = create_tentacles(6, e.x, e.y, 2, 1, 6, e.main_clrs)
-			elseif class == "tu" then
+			elseif class == "turret" then
 				e = e_turret:new(_e)
 				e.tentacles = create_tentacles(6, e.x, e.y, 1.75, 1, 6, e.main_clrs)
 			end
@@ -135,8 +136,11 @@ function lvlup()
 	hrange = level_up_stat(5, plvl, hrange)
 	xpmax = round(level_up_stat(10, plvl, xpmax))
 	p.hpmax = round(level_up_stat(10, plvl, p.hpmax))
-	-- p.regen = round(level_up_stat(10, plvl, p.regen))
-	if (plvl % 5 == 0) then
+	--p.regen = round(level_up_stat(10, plvl, p.regen))
+	if (plvl % 3 == 0) then
+		--increase max # of entities and enemies
+		max_es += 1
+		max_ens += 3
 		-- add(p.tentacles, create_tentacle(59, 59, 2.2, 1, 7, split("7, 7, 7, 9")))
 		--lengthen tentacles
 		for i, t in inext, p.tentacles do
