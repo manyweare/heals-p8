@@ -1,11 +1,8 @@
 --manager
 
---entity counters
 max_es, live_es_c, spawning_es_c, dead_es_c, healed_es_c = 3, 0, 0, 0, 0
---enemy counters
 max_ens, live_ens_c, spawning_ens_c, dead_ens_c, en_wave_c = 5, 0, 0, 0, 0
---manager stats
-e_timer, en_timer, xpmax, xpmod, lvl_cap, boss_is_active = 90, 180, 5, 1, 25, false
+e_timer, en_timer, xpmax, xpmod, lvl_cap = 90, 180, 5, 1, 25
 
 function init_manager()
 	lvlup_options = {}
@@ -17,13 +14,12 @@ function resume_game()
 end
 
 function update_spawner()
-	--entity spawning
 	if ((playtime % e_timer == 0) and (live_es_c + spawning_es_c < max_es)) spawn_rnd_es()
-	--enemy spawning
 	if ((playtime % en_timer == 0) and (live_ens_c + spawning_ens_c < max_ens)) spawn_rnd_ens()
+	-- if (en_wave_c % 3 == 0) spawn_es("tu")
 	-- debug --
-	if (btnp(🅾️)) spawn_rnd_es()
-	if (btnp(❎)) spawn_rnd_ens()
+	if (btnp(🅾️)) spawn_es("tu")
+	if (btnp(❎)) spawn_ens("b")
 end
 
 function spawn_rnd_ens()
@@ -43,9 +39,9 @@ end
 function spawn_rnd_es()
 	local r = rndf(0, 1)
 	if r > .3 then
-		spawn_es("turret")
+		spawn_es("tur")
 	else
-		spawn_es("tank")
+		spawn_es("ta")
 	end
 end
 
@@ -78,15 +74,17 @@ function spawn_es(class, num)
 				flip = rnd() < .5,
 				main_clrs = split("7, 7, 7, 15")
 			}
-			if class == "tank" then
+			if class == "ta" then
 				e = e_tank:new(_e)
 				e.tentacles = create_tentacles(4, e.x, e.y, 2.5, 1, 7, e.main_clrs)
 				-- elseif class == "m" then
 				-- 	e = e_melee:new(_e)
 				-- 	e.tentacles = create_tentacles(6, e.x, e.y, 2, 1, 6, e.main_clrs)
-			elseif class == "turret" then
+			elseif class == "tur" then
 				e = e_turret:new(_e)
 				e.tentacles = create_tentacles(6, e.x, e.y, 1.75, 1, 6, e.main_clrs)
+			elseif class == "tu" then
+				e = e_tumor:new(_e)
 			end
 			e:level_up()
 			local n = ceil(e.hpmax * .2)
@@ -138,7 +136,6 @@ function lvlup()
 	p.hpmax = round(level_up_stat(10, plvl, p.hpmax))
 	--p.regen = round(level_up_stat(10, plvl, p.regen))
 	if (plvl % 3 == 0) then
-		--increase max # of entities and enemies
 		max_es += 1
 		max_ens += 3
 		-- add(p.tentacles, create_tentacle(59, 59, 2.2, 1, 7, split("7, 7, 7, 9")))
@@ -148,7 +145,6 @@ function lvlup()
 			t.max_length += 1
 		end
 	end
-	--lvl up current active entities
 	for i, e in inext, entities do
 		e:level_up()
 	end
@@ -178,7 +174,7 @@ function draw_gameover_screen()
 	print("press 🅾️ or ❎ to restart", uix + 4, uiy + 54, 7)
 	line(uix + 4, uiy + 63, uix + 120, uiy + 63, 1)
 	print("level reached: " .. tostr(plvl), uix + 4, uiy + 70, 13)
-	print("time lasted: " .. tostr(round(playtime / 60)) .. " seconds")
+	print("time lasted: " .. tostr(round(playtime / 60)) .. " S")
 	print("units rezzed: " .. tostr(healed_es_c))
-	-- print("units perished: " .. tostr(dead_es_c))
+	print("units perished: " .. tostr(dead_es_c))
 end

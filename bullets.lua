@@ -11,16 +11,10 @@ quickset(
 
 function update_bullets()
 	update_units({ bullets })
-	-- for i, b in inext, bullets do
-	--     b:update()
-	-- end
 end
 
 function draw_bullets()
 	draw_units({ bullets })
-	-- for i, b in inext, bullets do
-	-- 	b:draw()
-	-- end
 end
 
 function bullet:update()

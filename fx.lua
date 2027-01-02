@@ -6,9 +6,9 @@ end
 
 function update_fx()
 	for i, f in inext, fx do
-		local c, r, t, lt, clrs = f.c, f.r, f.t, f.lt, f.clrs
+		local r, t, lt, c, clrs = f.r, f.t, f.lt, f.c, f.clrs
 		t += 1
-		if (t > lt) del(fx, f)
+		if (t >= lt) del(fx, f)
 		local ratio = t / lt
 		if f.is_sw then
 			r += f.maxr / lt
@@ -149,17 +149,17 @@ function aoe_fx_fill(x, y, r, clrs)
 end
 
 function orb_fx(x, y)
-	-- for i = 0, 3 do
-	add_fx(
-		x,
-		y,
-		rndi(5, 8),
-		rndf(-.25, .25),
-		rndf(-.25, .25),
-		1.5,
-		split("10,3,15,1")
-	)
-	-- end
+	if rnd(1) < .1 then
+		add_fx(
+			x,
+			y,
+			rndi(5, 10),
+			rndf(-.25, .25),
+			rndf(-.75, -.25),
+			0,
+			split("9,9,9,9")
+		)
+	end
 end
 
 function explode(x, y, r, t, num)

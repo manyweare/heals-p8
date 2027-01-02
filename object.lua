@@ -95,8 +95,8 @@ function unit:update_spawning()
 	if frame < 45 then
 		if (frame % 5 < 2.5) then
 			--to account for 2x2 boss size
-			if type == 'boss' then
-				sprite = 105
+			if type == "boss" or type == "tumor" then
+				sprite = 128
 			else
 				sprite = 1
 			end
@@ -112,11 +112,8 @@ function unit:update_spawning()
 	end
 end
 
-function unit:draw(w, h)
+function unit:draw()
 	local _ENV = self
-	--for multi-sprite units
-	w = w or 1
-	h = h or 1
 	if state != "dead" and hitframe > 0 then
 		if hitframe <= 3 then
 			hitframe += 1
@@ -208,62 +205,3 @@ function unit:die()
 	sfx(die_sfx)
 	self:destroy(x, y)
 end
-
------------- agent class ------------
-
---adapted from Daniel Shiffman's Nature of Code
--- agent = class:new({
--- 	pos = vector(),
--- 	vel = vector(),
--- 	accel = vector(),
--- 	maxspd = 1,
--- 	maxfrc = .1,
--- 	tgt = vector()
--- })
-
--- function agent:update_pos()
--- 	local _ENV = self
--- 	if behavior == "seek" then
--- 		self:seek(tgt)
--- 	elseif behavior == "arrive" then
--- 		self:arrive(tgt, 12)
--- 	end
--- 	self:move()
--- end
-
--- function agent:apply_force(f)
--- 	local _ENV = self
--- 	accel = v_add(accel, f)
--- end
-
--- function agent:move()
--- 	local _ENV = self
--- 	accel = v_limit(accel, maxfrc)
--- 	vel = v_add(vel, accel)
--- 	vel = v_limit(vel, maxspd)
--- 	pos = v_add(pos, vel)
--- 	--update pos relative to player
--- 	pos = v_add(pos, vector(psx, psy))
--- end
-
--- function agent:seek(tgt)
--- 	local _ENV = self
--- 	local d = v_sub(tgt, pos)
--- 	d = v_setmag(d, maxspd)
--- 	local s = v_sub(d, vel)
--- 	self:apply_force(s)
--- 	return s
--- end
-
--- function agent:arrive(tgt, r)
--- 	local _ENV = self
--- 	local d, dist = v_sub(tgt, pos), v_mag(d)
--- 	if dist < r then
--- 		local mag = map_value(dist, 0, r, 0, maxspd)
--- 		d = v_setmag(d, mag)
--- 	else
--- 		d = v_setmag(d, maxspd)
--- 	end
--- 	local s = v_sub(d, vel)
--- 	self:apply_force(s)
--- end

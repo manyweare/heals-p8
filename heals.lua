@@ -1,21 +1,17 @@
 --heals
 
---range for non aura heals
-base_hrange, hrange = 42, 42
-
 -- heal class
 heal = class:new()
 quickset(
 	heal,
-	"lvl,lt,tmr,clrs,heal_sfx",
-	"1,8,0,{9|11|10|3},4"
+	"lvl,lt,tmr,clrs,heal_sfx,range",
+	"1,8,0,{9|11|10|3},4,42"
 )
 
 -- sub-classes --
 
 -- BEAM --
 beam = heal:new({
-	range = hrange,
 	src = p,
 	new_heal = function() new_beam_heal() end,
 	draw = function(self) self:d_beam_heal() end
@@ -28,7 +24,6 @@ quickset(
 
 -- CHAIN --
 chain = heal:new({
-	range = hrange,
 	new_heal = function() new_chain_heal() end,
 	draw = function(self) self:d_chain_heal() end
 })
@@ -40,7 +35,6 @@ quickset(
 
 -- AURA --
 aoe = heal:new({
-	range = hrange,
 	new_heal = function() new_aoe_heal() end
 })
 quickset(
@@ -51,7 +45,7 @@ quickset(
 
 -- BOMB --
 proj = heal:new({
-	range = min(hrange * 1.5, 86),
+	range = min(42 * 1.5, 86),
 	new_heal = function() new_proj_heal() end,
 	draw = function(self) self:d_proj_heal() end
 })
@@ -63,7 +57,7 @@ quickset(
 
 -- ORBS --
 orb = heal:new({
-	range = min(hrange, 128) * .1,
+	range = min(42, 128) * .1,
 	new_heal = function() new_orb_heal() end,
 	draw = function(self) self:d_orb_heal() end
 })
@@ -74,10 +68,9 @@ quickset(
 )
 
 function init_heals()
-	-- player abilities
 	all_heals = { beam, aoe, proj, chain, orb }
 	curr_heals = { beam }
-	--current heals in the queue
+	--heals in the queue
 	heals = {}
 	--eye orb glow lt
 	cast_lt = 12
@@ -270,7 +263,7 @@ function heal:animate()
 		local d = orb_index / max_h_orbs
 		x = px + (range + (orb_index * 1.5)) * cos(d * t() * spd)
 		y = py + (range + (orb_index * 1.5)) * sin(d * t() * spd)
-		range = min(hrange * .75, range + .03)
+		range = min(42 * .75, range + .03)
 		local t = all_hurt(nearby(self, _G.entities, range))
 		for i, e in inext, t do
 			if col(self, 4, e, e.r) then
@@ -322,7 +315,6 @@ end
 function heal:d_chain_heal()
 	local _ENV = self
 	local start, target = src, tgt
-	-- local seg = { x0 = src.x, y0 = src.y, x1 = 0, y1 = 0 }
 	local sx0, sy0, sx1, sy1 = src.x, src.y, 0, 0
 	local clr, segs = 15, 4
 	for i = 1, segs do

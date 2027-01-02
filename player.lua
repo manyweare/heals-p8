@@ -52,7 +52,6 @@ end
 function p:draw()
 	local _ENV, s, xo, yo = self, 1, 0, 0
 	draw_tentacles(tentacles, split("7, 7, 7, 9"))
-	-- orb_fx(63, 63)
 	if dx > 0 then
 		xo = -1
 	elseif dx < 0 then
@@ -63,8 +62,6 @@ function p:draw()
 	elseif dy < 0 then
 		yo = 1
 	end
-	--shadow
-	-- line(62, 68, 64, 68, 1)
 	--orb
 	circfill(63, 63, 1, 7)
 	--blinking
@@ -97,7 +94,6 @@ end
 --get input and determine direction
 function set_direction()
 	psx, psy = p.dx, p.dy
-	--set speed of each
 	if abs(x) == abs(y) then
 		psx *= pspd * .7
 		psy *= pspd * .7
@@ -119,15 +115,13 @@ function p:anim()
 end
 
 --player take damage
---d is dmg
---i is boolean for iframes
+--d: dmg
+--i: boolean for iframes
 function p:take_dmg(d, i)
 	local _ENV = self
 	add_shake(5)
 	-- local _d = d
-	-- if _d < ceil(d * 0.4) then
-	-- 	_d = ceil(d * 0.4)
-	-- end
+	-- if (_d < ceil(d * 0.4)) _d = ceil(d * 0.4)
 	hp = max(0, hp - d)
 	if (i) inv_c = inv_f
 	if (hp <= 0) game_over()
@@ -137,11 +131,11 @@ end
 function draw_range()
 	-- inverted draw, visibility range
 	fillp(0x5f5f)
-	for i = 12, 64 - hrange do
-		circ(63, 63, hrange + i, 0)
+	for i = 12, 22 do
+		circ(63, 63, 42 + i, 0)
 	end
 	fillp()
-	-- circ(63, 63, hrange, 2)
+	-- circ(63, 63, 42, 2)
 	poke(0x5f34, 0x2)
 	circfill(63, 63, 64, 0 | 0x1800)
 end

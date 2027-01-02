@@ -67,7 +67,7 @@ function log2(n)
 		f = n * (1 / i - f)
 	end
 	t += f
-	--to change base, change the divisor below to ln(base)
+	--to change base, change the divisor to ln(base)
 	return t / 0.69314
 end
 
@@ -91,11 +91,11 @@ function cat(...)
 	return f
 end
 
---calls functions from a table of stringnames
+--calls functions from table of stringnames
 function call(s)
 	local t = split(s)
-	for i, f in inext, t do
-		_G[f]()
+	for i, j in inext, t do
+		_G[j]()
 	end
 end
 
@@ -142,10 +142,10 @@ function is_empty(t)
 	return true
 end
 
--- function print_align(t, x, y, c, u, v)
--- 	local ox, oy = print(t, 0, 128)
--- 	print(t, x - ox * u, y - (oy - 128) * (v or 0), c)
--- end
+function print_align(t, x, y, c, u, v)
+	local ox, oy = print(t, 0, 128)
+	print(t, x - ox * u, y - (oy - 128) * (v or 0), c)
+end
 
 --ease library by (https://www.lexaloffle.com/bbs/?tid=40577)
 function lerp(a, b, t)
@@ -184,7 +184,7 @@ function is_moving(e)
 	return false
 end
 
--- update position relative to player's for scrolling map
+--update position relative to player's for scrolling map
 function sync_pos(a)
 	a.x += psx
 	a.y += psy
@@ -206,17 +206,6 @@ function col(a, r1, b, r2)
 	local dx, dy, r = b.x - a.x, b.y - a.y, r1 + r2
 	return dx * dx + dy * dy <= r * r
 end
-
---adapted from @musurca (https://www.lexaloffle.com/bbs/?tid=36059)
--- function approx_dist(a, b)
--- 	local dx, dy = b.x - a.x, b.y - a.y
--- 	local maskx, masky = dx >> 31, dy >> 31
--- 	local a0, b0 = (dx + maskx) ^^ maskx, (dy + masky) ^^ masky
--- 	if a0 > b0 then
--- 		return a0 * 0.9609 + b0 * 0.3984
--- 	end
--- 	return b0 * 0.9609 + a0 * 0.3984
--- end
 
 --adapted from @musurca (https://www.lexaloffle.com/bbs/?tid=36059)
 function approx_dist(a, b)

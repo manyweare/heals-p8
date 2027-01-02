@@ -2,13 +2,12 @@
 
 function init_ui()
 	uix, uiy, uiw, uih = 0, 0, 127, 8
-	uif, uisel, uixp, uispr = 1, 1, 0, { 5, 6 }
+	uif, uisel, uixp = 1, 1, 0
 	bgclr, bgx, bgy, bgw, bgh = 1, 0, 0, 127, 44
-	txtx, txty = 18, 9
-	hudx, hudy = 3, 3
+	txtx, txty, hudx, hudy = 18, 9, 3, 3
 	lvlup_f, lvlup_clr, stxt_clr = 0, 7, 6
-	heals_spr = split("22,23,24,25,26")
-	stat_spr = split("18,19,20,21")
+	heals_spr = split("16,17,18,19,20")
+	stat_spr = split("48,49,50,51")
 	ts, tm = 0, 0
 	all_es = {}
 end
@@ -18,7 +17,6 @@ function update_ui()
 	if (uif > 30) uif = 1
 	uix, uiy = camx, camy
 	uixp = min((curxp / xpmax) * uiw, uiw)
-	--playtime display
 	if (playtime % 30 == 0) ts += 1
 	if playtime % 1800 == 0 then
 		ts = 0
@@ -49,14 +47,13 @@ function update_lvlup()
 end
 
 function draw_ui()
+	print(version, 112, 121, 2)
 	--time played
 	local s = tostr(ts) .. "S"
 	if (ts < 10) s = "0" .. s
 	local t = s
 	if (tm > 0) t = tostr(tm) .. "M" .. s
 	print(t, 1, 121, 2)
-	--version
-	print(version, 112, 121, 2)
 end
 
 function draw_hud()
@@ -73,10 +70,9 @@ function draw_hud()
 		end
 	end
 	line()
-	--
 	-- local hudx, hudy = uix + 3, uiy + 3
 	--current live entities
-	spr(uispr[2], hudx, hudy - 2)
+	spr(16, hudx, hudy - 2)
 	print(":" .. tostr(#entities), hudx + 8, hudy, 7)
 	--level text
 	print("LVL" .. tostr(plvl), hudx + 51, hudy, 1)
@@ -92,7 +88,7 @@ function draw_lvlup()
 		lvlup_clr = (lvlup_f % 7 < 4) and 11 or 7
 		print("LVL UP!", px - 12, py + 12 - (lvlup_f / 2), lvlup_clr)
 	end
-	--background
+	--bg
 	fillp(0xa5a5)
 	rectfill(bgx, bgy, bgw, bgh, 0)
 	fillp()
@@ -101,7 +97,6 @@ function draw_lvlup()
 	print("⬆️⬇️ select -> ❎ upgrade", txtx - 6, txty - 3, stxt_clr)
 	--heal options text
 	for i = 1, #lvlup_options do
-		--token saving caching
 		local lvlup_option = lvlup_options[i]
 		local lvlup_name, lvlup_stats = lvlup_option.name, lvlup_option.stats
 		local lvl_info = " NEW!"
@@ -121,13 +116,13 @@ function draw_lvlup()
 		--stats
 		local statx, staty = txtx + 44, txty + (i * 9) - 1
 		--heal amount
-		spr(27, statx + 20, staty)
+		spr(52, statx + 20, staty)
 		spr(stat_spr[lvlup_stats[2]], statx + 8, staty)
 		--speed/cd
-		spr(28, statx, staty)
+		spr(53, statx, staty)
 		spr(stat_spr[lvlup_stats[1]], statx + 28, staty)
 		--area
-		spr(29, statx + 40, staty)
+		spr(54, statx + 40, staty)
 		spr(stat_spr[lvlup_stats[3]], statx + 48, staty)
 		-- print(lvlup_stats, txtx + 44, txty + (i * 9), 1)
 	end

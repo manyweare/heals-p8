@@ -16,7 +16,6 @@ function drop_xp(pos, num)
 		--set initial tgt pos away from player a random amount
 		-- x = (x > 63) and x + rndf(2, 6) or x - rndf(2, 6)
 		-- y = (y > 63) and y + rndf(2, 6) or y - rndf(2, 6)
-		--if num is multiple of 3 or 7
 		--generate bigger xp orbs
 		if i % 11 == 0 then
 			xpval, i = 11, i + 11
@@ -27,8 +26,6 @@ function drop_xp(pos, num)
 			x = pos.x,
 			y = pos.y,
 			spd = rndf(.25, .75),
-			-- maxspd = rndf(2.5, 4.5),
-			-- maxfrc = rndf(.25, .65),
 			tgt = pos,
 			val = xpval
 		})
@@ -38,15 +35,11 @@ function drop_xp(pos, num)
 end
 
 function update_items()
-	for i, v in inext, items do
-		v:update()
-	end
+	update_units({ items })
 end
 
 function draw_items()
-	for i, v in inext, items do
-		v:draw()
-	end
+	draw_units({ items })
 end
 
 function ixp:update()
@@ -57,17 +50,12 @@ function ixp:update()
 	--xp dropped and is on ground
 	if is_dormant then
 		--set a random pos to fly to
-		-- local x, y = pos.x, pos.y
-		x = (x > 63) and x + rndf(2, 6) or x - rndf(2, 6)
-		y = (y > 63) and y + rndf(2, 6) or y - rndf(2, 6)
-		tgt = vector(x, y)
-		frame = 0
-		is_dormant = false
+		x = (x > 63) and x + rndi(2, 6) or x - rndi(3, 6)
+		y = (y > 63) and y + rndi(2, 6) or y - rndi(3, 6)
+		tgt, frame, is_dormant = vector(x, y), 0, false
 	else
 		--xp has flown for X frames, now change tgt to player
-		if frame > 15 then
-			tgt = vector(px, py)
-		end
+		if (frame > 15) tgt = vector(px, py)
 		--heading to player so check for collision again
 		if col(self, 2, p, p.r) then
 			addxp(val)
@@ -75,7 +63,7 @@ function ixp:update()
 			del(_G.items, self)
 		end
 	end
-	spd += .1
+	spd += .05
 	self:move_to(tgt.x, tgt.y)
 end
 
@@ -92,5 +80,5 @@ function ixp:draw()
 		pset(x, y, 7)
 	end
 	-- trail_fx(pos.x, pos.y - 1)
-	-- if (frame % 10 < 5) pset(x, y, 7)
+	if (frame % 10 < 5) pset(x, y, 11)
 end

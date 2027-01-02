@@ -3,6 +3,7 @@
 enemies, spawning_ens, dead_ens = {}, {}, {}
 
 --enemy class
+
 enemy = unit:new()
 quickset(
 	enemy,
@@ -11,6 +12,7 @@ quickset(
 )
 
 --enemy types
+
 en_small = enemy:new({
 	ss = split("112,64,65,66,67,68")
 })
@@ -40,7 +42,7 @@ quickset(
 
 --boss enemies have a larger r (radius) than other units
 en_boss = enemy:new({
-	ss = split("73,69,101,103,69,71")
+	ss = split("73,69,101,103,71,71")
 })
 quickset(
 	en_boss,
@@ -65,9 +67,6 @@ end
 --separate function to draw on different z-index
 function draw_dead_ens()
 	draw_units({ dead_ens })
-	-- for i, en in inext, dead_ens do
-	-- 	en:draw()
-	-- end
 end
 
 function enemy:update_alive()
@@ -75,7 +74,7 @@ function enemy:update_alive()
 	local tgt = p
 	if not is_empty(_G.entities) then
 		local c = find_closest(self, _G.entities, search_range)
-		if (not is_empty(c)) tgt = c
+		if (not is_empty(c) and c.type != "tumor") tgt = c
 	end
 	local tx, ty = tgt.x, tgt.y
 	if type == "turret" or type == "boss" then
@@ -106,7 +105,7 @@ function enemy:update_dead()
 end
 
 function enemy:come_alive()
-	self.tgl_tentacles = true
+	-- self.tgl_tentacles = true
 	live_ens_c += 1
 	add(enemies, self)
 	del(spawning_ens, self)

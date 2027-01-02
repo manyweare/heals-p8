@@ -3,35 +3,48 @@
 entities, spawning_es, dead_es = {}, {}, {}
 
 --entity class--
+
 entity = unit:new({
 	ss = split("32,33,34,35,36,37,38,39")
 })
 quickset(
 	entity,
-	"name,state,xp,decay_amount,attframe,hitframe,tgl,attack_sfx,die_sfx,healed_sfx",
-	"entity,spawning,1,0,0,0,true,6,7,2"
+	"name,state,xp,decay_amount,attframe,hitframe,spr,tgl,attack_sfx,die_sfx,healed_sfx",
+	"entity,spawning,1,0,0,0,33,true,6,7,2"
 )
 
 --entity types--
--- e_melee = entity:new()
--- quickset(
--- 	e_melee,
--- 	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
--- 	"melee,1,1,4,.5,15,64,33"
--- )
+
+e_tumor = entity:new({
+	update_alive = function(self)
+		self.state = "dead"
+		del(entities, self)
+		add(dead_es, self)
+	end,
+	draw = function(self)
+		local _ENV = self
+		spr(sprite, x - 8, y - 8, 2, 2)
+		if (frame % 15 < 8) pset(x + 8, y + 8, 8)
+	end
+})
+quickset(
+	e_tumor,
+	"type,hpmax,spd,ss",
+	"tumor,42,0,{109|77|77|109|8}"
+)
 
 e_tank = entity:new()
 quickset(
 	e_tank,
-	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"tank,1,1,12,.5,35,64,33"
+	"type,dmg,base_dmg,hpmax,spd,attspd,search_range",
+	"tank,1,1,12,.5,35,64"
 )
 
 e_turret = entity:new()
 quickset(
 	e_turret,
-	"type,dmg,base_dmg,hpmax,spd,attspd,search_range,sprite",
-	"turret,1.5,1.5,3,.75,25,64,33"
+	"type,dmg,base_dmg,hpmax,spd,attspd,search_range",
+	"turret,1.5,1.5,3,.75,25,64"
 )
 
 -----------------------------------
@@ -51,9 +64,6 @@ end
 --separate function to be drawn in different z-index
 function draw_dead_es()
 	draw_units({ dead_es })
-	-- for i, e in inext, dead_es do
-	-- 	e:draw()
-	-- end
 end
 
 function entity:update_decaying()
@@ -64,7 +74,7 @@ function entity:update_decaying()
 			self:take_dmg(hpmax / 4)
 			decay_amount = 0
 		end
-		self:tgl_anim(30, 33, 34)
+		self:tgl_anim(30, ss[2], ss[3])
 		if frame % 30 == 0 then
 			for i = 1, 8 do
 				aoe_fx_fill(x, y, 10, split("15,1,1,2"))
@@ -83,7 +93,7 @@ function entity:update_decaying()
 		splatfx(x, y, split("10,11,7,7"))
 		drop_xp(vector(x, y), xp)
 		_G.healed_es_c += 1
-		sprite = 35
+		sprite = ss[4]
 		state = "alive"
 	end
 end
@@ -100,9 +110,7 @@ function entity:update_alive()
 		end
 	end
 	if type == "turret" then
-		if approx_dist(self, p) > 24 then
-			self:move_to(px, py)
-		end
+		if (approx_dist(self, p) > 24) self:move_to(px, py)
 		if tgt == p then
 			attframe = 0
 			self:anim_move(35, 36)
